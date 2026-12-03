@@ -1,5 +1,4 @@
 import { SITE } from './site-config';
-import { siteUrl } from './site-links';
 import './shared-header.css';
 
 const F_MARK = `
@@ -41,7 +40,6 @@ function createHeader(): HTMLElement {
         ${inTaller ? `<a class="site-docs" href="${docs}">Documentación</a>` : ''}
       </nav>
 
-      <a class="site-play" href="${siteUrl('game')}">Jugar <span aria-hidden="true">→</span></a>
     </div>
   `;
 

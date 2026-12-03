@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freemings · Colono a 64 px</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #10181c;
+        --bone: #f0e4cc;
+        --stone: #4c5d6a;
+        --turquoise: #2fd3b6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 2rem;
+        background: var(--bone);
+        color: var(--ink);
+        font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, monospace;
+      }
+      header {
+        max-width: 40rem;
+      }
+      h1 {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      p {
+        margin: 0.55rem 0 0;
+        max-width: 38rem;
+        color: color-mix(in srgb, var(--ink) 64%, transparent);
+        font-size: 0.72rem;
+        line-height: 1.55;
+      }
+      .bench {
+        display: flex;
+        align-items: flex-end;
+        gap: 2rem;
+        margin-top: 2.4rem;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        margin-top: 0.6rem;
+        color: color-mix(in srgb, var(--ink) 58%, transparent);
+        font-size: 0.64rem;
+        letter-spacing: 0.04em;
+      }
+      canvas {
+        display: block;
+        border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+        background: var(--bone);
+      }
+      #small {
+        width: 64px;
+        height: 64px;
+        image-rendering: pixelated;
+      }
+      #large {
+        width: 256px;
+        height: 256px;
+        image-rendering: pixelated;
+      }
+      .measure {
+        margin-top: 2rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+        font-size: 0.7rem;
+        line-height: 1.7;
+      }
+      .measure strong {
+        color: var(--ink);
+      }
+      .note {
+        margin-top: 1.8rem;
+        color: color-mix(in srgb, var(--ink) 48%, transparent);
+        font-size: 0.62rem;
+        line-height: 1.6;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>El colono · silueta a 64 px</h1>
+      <p>
+        Modelo 3D real de D2, cámara trasera de juego, tinta sobre hueso. Sin anillo,
+        sin sombra y sin HUD: solo la silueta. La caja de 64 px es la prueba; la
+        ampliación ×4 es para inspeccionar los píxeles.
+      </p>
+    </header>
+
+    <div class="bench">
+      <figure>
+        <canvas id="small"></canvas>
+        <figcaption>64 px real</figcaption>
+      </figure>
+      <figure>
+        <canvas id="large"></canvas>
+        <figcaption>×4 · inspección</figcaption>
+      </figure>
+      <div class="measure" id="measure">Midiendo…</div>
+    </div>
+
+    <p class="note">
+      Lectura esperada: figura alta, casco con badana, lámpara y pico KayKit por encima
+      del hombro. La cabeza curva ya no se confunde con un brazo porque contrasta con el
+      cuerpo y se separa del hombro.
+    </p>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { createAgentsView } from "/src/game/view/agents.ts";
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: false,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setPixelRatio(1);
+      renderer.setSize(64, 64, false);
+      renderer.setClearColor(0xf0e4cc, 1);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 20);
+      camera.position.set(0, 1.32, -3.8);
+      camera.lookAt(0, 0.74, 0);
+
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 3);
+      scene.add(hemi);
+
+      const agent = {
+        id: 0,
+        x: 0,
+        y: 0,
+        z: 0,
+        prevX: -0.05,
+        prevY: 0,
+        prevZ: 0,
+        heading: 0,
+        prevHeading: 0,
+        active: true,
+        saved: false,
+        mode: "walk",
+        state: "walk",
+      };
+
+      const view = createAgentsView(1);
+      scene.add(view.group);
+      await view.ready;
+      view.sync([agent], 0, 0, -1, 0, 0.5);
+
+      const ink = new THREE.MeshBasicMaterial({ color: 0x10181c });
+      view.group.traverse((object) => {
+        if (!object.isMesh) return;
+        const type = object.geometry?.type;
+        if (type === "RingGeometry" || type === "CircleGeometry") {
+          object.visible = false;
+        } else {
+          object.material = ink;
+        }
+      });
+
+      renderer.render(scene, camera);
+
+      const small = document.getElementById("small");
+      const large = document.getElementById("large");
+      const sctx = small.getContext("2d");
+      const lctx = large.getContext("2d");
+      sctx.imageSmoothingEnabled = false;
+      lctx.imageSmoothingEnabled = false;
+      sctx.drawImage(renderer.domElement, 0, 0, 64, 64);
+      lctx.drawImage(small, 0, 0, 256, 256);
+
+      const gl = renderer.getContext();
+      const pixels = new Uint8Array(64 * 64 * 4);
+      gl.readPixels(0, 0, 64, 64, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+
+      let minX = 64;
+      let maxX = -1;
+      let minY = 64;
+      let maxY = -1;
+      let inkPixels = 0;
+      for (let y = 0; y < 64; y += 1) {
+        for (let x = 0; x < 64; x += 1) {
+          const i = (y * 64 + x) * 4;
+          const r = pixels[i];
+          const g = pixels[i + 1];
+          const b = pixels[i + 2];
+          const distance = Math.abs(r - 240) + Math.abs(g - 228) + Math.abs(b - 204);
+          if (distance < 36) continue;
+          inkPixels += 1;
+          minX = Math.min(minX, x);
+          maxX = Math.max(maxX, x);
+          minY = Math.min(minY, y);
+          maxY = Math.max(maxY, y);
+        }
+      }
+
+      const width = maxX >= minX ? maxX - minX + 1 : 0;
+      const height = maxY >= minY ? maxY - minY + 1 : 0;
+      document.getElementById("measure").innerHTML =
+        `<strong>Tinta:</strong> ${width} × ${height} px · ${inkPixels} píxeles. ` +
+        `Ocupa el ${Math.round((inkPixels / 4096) * 100)}% de la caja.`;
+    </script>
+  </body>
+</html>

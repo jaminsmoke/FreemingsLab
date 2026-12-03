@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freemings · Pico KayKit</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #10181c;
+        --bone: #f0e4cc;
+        --stone: #4c5d6a;
+        --turquoise: #2fd3b6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--ink);
+        color: var(--bone);
+        font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, monospace;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+      .panel {
+        position: fixed;
+        top: 1.4rem;
+        left: 1.6rem;
+        max-width: 30rem;
+        padding: 1rem 1.15rem;
+        border: 1px solid color-mix(in srgb, var(--bone) 18%, transparent);
+        background: color-mix(in srgb, var(--ink) 86%, transparent);
+        backdrop-filter: blur(8px);
+        pointer-events: none;
+      }
+      h1 {
+        margin: 0;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      p {
+        margin: 0.45rem 0 0;
+        color: color-mix(in srgb, var(--bone) 58%, transparent);
+        font-size: 0.64rem;
+        line-height: 1.55;
+      }
+      pre {
+        margin: 0.9rem 0 0;
+        color: var(--bone);
+        font: inherit;
+        font-size: 0.68rem;
+        line-height: 1.7;
+        white-space: pre-wrap;
+      }
+      pre b {
+        color: var(--turquoise);
+        font-weight: 600;
+      }
+      .label {
+        position: fixed;
+        bottom: 1.6rem;
+        left: 1.6rem;
+        color: color-mix(in srgb, var(--bone) 48%, transparent);
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="panel">
+      <h1>KayKit · pico</h1>
+      <p>
+        GLTF original CC0 de KayKit sin escalar, junto a una referencia de colono de
+        1,4 unidades. En juego se usa a 0,5 y una instancia para todos los colonos.
+      </p>
+      <pre id="measure">Cargando…</pre>
+    </div>
+    <div class="label">referencia ósea · 1,40 de alto · escala 1:1 del pico</div>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x10181c, 1);
+      document.body.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0x10181c, 10, 22);
+
+      const camera = new THREE.PerspectiveCamera(
+        32,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        40,
+      );
+      camera.position.set(3.8, 2.8, 6.6);
+      camera.lookAt(0, 0.75, 0);
+
+      scene.add(new THREE.HemisphereLight(0xf0e4cc, 0x4c5d6a, 2.1));
+      const key = new THREE.DirectionalLight(0xfff1d6, 2.4);
+      key.position.set(3, 6, 5);
+      scene.add(key);
+
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(12, 8),
+        new THREE.MeshLambertMaterial({ color: 0x5f7f4d }),
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -0.01;
+      scene.add(ground);
+      scene.add(new THREE.GridHelper(12, 12, 0x7c9a5e, 0x4f6a41));
+
+      const reference = new THREE.Mesh(
+        new THREE.BoxGeometry(0.38, 1.4, 0.26),
+        new THREE.MeshBasicMaterial({ color: 0xf0e4cc, wireframe: true }),
+      );
+      reference.position.set(1.35, 0.7, 0);
+      scene.add(reference);
+
+      const loader = new GLTFLoader();
+      loader.load("/assets/kaykit/pickaxe.gltf", (gltf) => {
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(new THREE.Vector3());
+        model.position.x = -0.55;
+        model.position.y = -box.min.y;
+        scene.add(model);
+
+        const materials = new Set();
+        model.traverse((object) => {
+          if (!object.isMesh) return;
+          if (Array.isArray(object.material)) {
+            object.material.forEach((material) => materials.add(material.name || "sin nombre"));
+          } else {
+            materials.add(object.material?.name || "sin nombre");
+          }
+        });
+
+        document.getElementById("measure").innerHTML =
+          `bbox        ${size.x.toFixed(2)} × ${size.y.toFixed(2)} × ${size.z.toFixed(2)}\n` +
+          `material    ${[...materials].join(", ")}\n` +
+          `origen y    ${box.min.y.toFixed(2)} … ${box.max.y.toFixed(2)}\n` +
+          `referencia  <b>colono 1,40</b>`;
+        renderer.render(scene, camera);
+      });
+
+      const render = () => renderer.render(scene, camera);
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

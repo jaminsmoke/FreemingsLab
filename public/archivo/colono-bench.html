@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freemings · 100 colonos</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #10181c;
+        --bone: #f0e4cc;
+        --stone: #4c5d6a;
+        --turquoise: #2fd3b6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--ink);
+        color: var(--bone);
+        font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, monospace;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+      .panel {
+        position: fixed;
+        top: 1.4rem;
+        left: 1.6rem;
+        max-width: 30rem;
+        padding: 1rem 1.15rem;
+        border: 1px solid color-mix(in srgb, var(--bone) 18%, transparent);
+        background: color-mix(in srgb, var(--ink) 86%, transparent);
+        backdrop-filter: blur(8px);
+      }
+      h1 {
+        margin: 0;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      p {
+        margin: 0.45rem 0 0;
+        color: color-mix(in srgb, var(--bone) 58%, transparent);
+        font-size: 0.64rem;
+        line-height: 1.55;
+      }
+      pre {
+        margin: 0.9rem 0 0;
+        color: var(--bone);
+        font: inherit;
+        font-size: 0.7rem;
+        line-height: 1.7;
+        white-space: pre-wrap;
+      }
+      pre b {
+        color: var(--turquoise);
+        font-weight: 600;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="panel">
+      <h1>100 colonos · vista instanciada</h1>
+      <p>
+        Misma vista de D2/D2b, 100 agentes con el pico KayKit en una rejilla, cámara
+        fija. Mide 90 frames de CPU/render y después 3 s de rAF real. No incluye el
+        mundo del nivel, que ya se dibuja aparte con instancing.
+      </p>
+      <pre id="result">Midiendo…</pre>
+    </div>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { createAgentsView } from "/src/game/view/agents.ts";
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x10181c, 1);
+      document.body.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        42,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        80,
+      );
+      camera.position.set(0, 14.5, 17);
+      camera.lookAt(0, 0, 0);
+
+      scene.add(new THREE.HemisphereLight(0xf0e4cc, 0x4c5d6a, 2.2));
+      const key = new THREE.DirectionalLight(0xfff1d6, 2.2);
+      key.position.set(4, 8, 6);
+      scene.add(key);
+
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(18, 18),
+        new THREE.MeshLambertMaterial({ color: 0x5f7f4d }),
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -0.01;
+      scene.add(ground);
+
+      const agents = Array.from({ length: 100 }, (_, i) => {
+        const x = ((i % 10) - 4.5) * 1.35;
+        const z = (Math.floor(i / 10) - 4.5) * 1.35;
+        return {
+          id: i,
+          x,
+          y: 0,
+          z,
+          prevX: x - 0.05,
+          prevY: 0,
+          prevZ: z,
+          heading: 0,
+          prevHeading: 0,
+          active: true,
+          saved: false,
+          mode: "walk",
+          state: "walk",
+        };
+      });
+
+      const view = createAgentsView(agents.length);
+      scene.add(view.group);
+      await view.ready;
+
+      const frames = 90;
+      for (let i = 0; i < 10; i += 1) {
+        view.sync(agents, 0, 0, -1, performance.now(), i / 60);
+        renderer.render(scene, camera);
+      }
+
+      let syncMs = 0;
+      let renderMs = 0;
+      const start = performance.now();
+      for (let i = 0; i < frames; i += 1) {
+        const t0 = performance.now();
+        view.sync(agents, 0, 0, -1, performance.now(), i / 60);
+        const t1 = performance.now();
+        renderer.render(scene, camera);
+        const t2 = performance.now();
+        syncMs += t1 - t0;
+        renderMs += t2 - t1;
+      }
+      const total = performance.now() - start;
+      const avg = total / frames;
+      const lines =
+        `agentes      <b>100</b>\n` +
+        `frames CPU   <b>${frames}</b>\n` +
+        `frame CPU    <b>${avg.toFixed(2)} ms</b>\n` +
+        `sync medio   ${(syncMs / frames).toFixed(2)} ms\n` +
+        `render medio ${(renderMs / frames).toFixed(2)} ms\n` +
+        `objetivo     16,67 ms / 60 fps`;
+      document.getElementById("result").innerHTML = lines + `\n\nrAF real     midiendo 3 s…`;
+
+      const rafStart = performance.now();
+      let rafFrames = 0;
+      const raf = (now) => {
+        view.sync(agents, 0, 0, -1, now, now / 1000);
+        renderer.render(scene, camera);
+        rafFrames += 1;
+        const elapsed = now - rafStart;
+        if (elapsed < 3000) {
+          requestAnimationFrame(raf);
+          return;
+        }
+        const rafFps = rafFrames / (elapsed / 1000);
+        document.getElementById("result").innerHTML =
+          lines +
+          `\n\nrAF 3 s     <b>${rafFps.toFixed(0)} fps</b>\n` +
+          `frames rAF  ${rafFrames} / ${(elapsed / 1000).toFixed(1)} s`;
+      };
+      requestAnimationFrame(raf);
+    </script>
+  </body>
+</html>

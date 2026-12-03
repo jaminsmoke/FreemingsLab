@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freemings · El colono D2</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #10181c;
+        --bone: #f0e4cc;
+        --stone: #4c5d6a;
+        --turquoise: #2fd3b6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--ink);
+        color: var(--bone);
+        font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, monospace;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+      header {
+        position: fixed;
+        top: 1.4rem;
+        left: 1.6rem;
+        pointer-events: none;
+      }
+      h1 {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      p {
+        margin: 0.45rem 0 0;
+        max-width: 34rem;
+        color: color-mix(in srgb, var(--bone) 62%, transparent);
+        font-size: 0.72rem;
+        line-height: 1.55;
+      }
+      .labels {
+        position: fixed;
+        right: 1.6rem;
+        bottom: 1.4rem;
+        left: 1.6rem;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        pointer-events: none;
+      }
+      .label {
+        padding-top: 0.6rem;
+        border-top: 1px solid color-mix(in srgb, var(--bone) 18%, transparent);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .label span {
+        display: block;
+        margin-top: 0.25rem;
+        color: color-mix(in srgb, var(--bone) 45%, transparent);
+        font-size: 0.6rem;
+        letter-spacing: 0.04em;
+        text-transform: none;
+      }
+      .label:nth-child(2) {
+        border-color: color-mix(in srgb, var(--turquoise) 55%, transparent);
+      }
+      .label:nth-child(2) strong {
+        color: var(--turquoise);
+        font-weight: 600;
+      }
+      .note {
+        position: fixed;
+        right: 1.6rem;
+        bottom: 5.4rem;
+        color: color-mix(in srgb, var(--bone) 38%, transparent);
+        font-size: 0.6rem;
+        letter-spacing: 0.04em;
+        pointer-events: none;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>D2 · El colono</h1>
+      <p>
+                Silueta A · casco-lámpara, pico KayKit de acero y madera (CC0), manos de hueso y
+        anillo de selección. Tres posturas fijas sobre la vista real del colono; sin simulación.
+      </p>
+    </header>
+    <div class="labels">
+      <div class="label">Andar<span>brazos y piernas alternos</span></div>
+      <div class="label"><strong>Cavar</strong><span>inclinación y golpe de brazos</span></div>
+      <div class="label">Celebrar<span>brazos arriba y salto corto</span></div>
+    </div>
+    <div class="note">vista fija · escala de juego</div>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { createAgentsView } from "/src/game/view/agents.ts";
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x10181c, 1);
+      document.body.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0x10181c, 12, 22);
+
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
+      camera.position.set(3.6, 3.1, 7.4);
+      camera.lookAt(0, 0.78, 0);
+
+      const hemi = new THREE.HemisphereLight(0xf0e4cc, 0x4c5d6a, 2.1);
+      scene.add(hemi);
+      const key = new THREE.DirectionalLight(0xfff1d6, 2.4);
+      key.position.set(3, 6, 5);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0x2fd3b6, 0.7);
+      rim.position.set(-5, 2, -4);
+      scene.add(rim);
+
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(16, 8),
+        new THREE.MeshLambertMaterial({ color: 0x5f7f4d }),
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -0.01;
+      scene.add(ground);
+      const grid = new THREE.GridHelper(16, 16, 0x7c9a5e, 0x4f6a41);
+      grid.position.y = 0;
+      scene.add(grid);
+
+      const agents = [
+        {
+          id: 0,
+          x: -2.1,
+          y: 0,
+          z: 0,
+          prevX: -2.15,
+          prevY: 0,
+          prevZ: 0,
+          heading: 0,
+          prevHeading: 0,
+          active: true,
+          saved: false,
+          mode: "walk",
+          state: "walk",
+        },
+        {
+          id: 1,
+          x: 0,
+          y: 0,
+          z: 0,
+          prevX: 0,
+          prevY: 0,
+          prevZ: 0,
+          heading: 0,
+          prevHeading: 0,
+          active: true,
+          saved: false,
+          mode: "dig",
+          state: "walk",
+        },
+        {
+          id: 2,
+          x: 2.1,
+          y: 0,
+          z: 0,
+          prevX: 2.1,
+          prevY: 0,
+          prevZ: 0,
+          heading: 0,
+          prevHeading: 0,
+          active: false,
+          saved: true,
+          mode: "walk",
+          state: "idle",
+        },
+      ];
+
+      const view = createAgentsView(agents.length);
+      scene.add(view.group);
+      await view.ready;
+      for (let i = 0; i < 30; i += 1) view.sync(agents, 0, 1, -1, 0, i / 60);
+      view.sync(agents, 0, 1, -1, 0, 0.5);
+
+      const resize = () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.render(scene, camera);
+      };
+      window.addEventListener("resize", resize);
+      resize();
+
+      window.__colonoDemo = {
+        agents,
+        view,
+        render: () => renderer.render(scene, camera),
+        sync: (animTime) => view.sync(agents, 0, 1, -1, 0, animTime),
+      };
+    </script>
+  </body>
+</html>

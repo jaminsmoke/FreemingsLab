@@ -72,7 +72,7 @@ existe como capa desde el paso 3.
 
 > **Pueblo implementado (P0c/P0d).** `pueblo` es el estado base entre `menu` y `playing`: sin
 > reloj, sin derrota y con escena propia. La única pieza de pueblo definida es la
-> [Plaza principal Nv. 1](plaza.md); el resto de la escena es prototipo y no se presenta como
+> Plaza principal Nv. 1; el resto de la escena es prototipo y no se presenta como
 > mecánica cerrada. El menú no tiene una opción separada: **Jugar** entra en el pueblo. El
 > fondo del menú es la escena del juego, no la escena del taller. Alcance:
 > [pueblo.md](pueblo.md).
@@ -443,7 +443,7 @@ interface LevelDef {
 ## 16. Dónde vive el plan
 
 El plan ya no se mantiene en roadmaps separados. El alcance vigente del pueblo vive en
-[`plaza.md`](plaza.md), [`recursos.md`](recursos.md) y [`pueblo.md`](pueblo.md); este documento
+la ficha de la plaza, [`recursos.md`](recursos.md) y [`pueblo.md`](pueblo.md); este documento
 conserva las decisiones de identidad, flujo y cáscara, y cada elemento anota su siguiente paso
 en su página cuando se aborda.
 
@@ -460,7 +460,7 @@ Historial del plan lineal:
    pruebas del flujo de juego (queda como sandbox de desarrollo).~~ *(hecho)*
 6. **Presentación** → absorbida por las rebanadas de identidad D1–D8.
 7. **Progresión** → la primera misión del pueblo (recoger madera y construir los taburetes)
-   está definida en [`plaza.md`](plaza.md) §7, pendiente de implementar; el resto de la
+   está definida en la ficha de la plaza §7, pendiente de implementar; el resto de la
    progresión y los costes de los Nv. 3–10 siguen pendientes.
 
 Cada paso cerrado se anota en `docs/taller/documentacion/changelogs/<carril>/YYYY-MM-DD.md`;

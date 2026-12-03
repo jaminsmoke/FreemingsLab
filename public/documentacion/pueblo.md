@@ -3,7 +3,7 @@
 > Estado: **la plaza principal Nv. 1 es el único elemento definido** (2026-11-29). El pueblo
 > tendrá más secciones, pero todavía no se han diseñado. Este documento no inventa
 > edificios, costes, niveles ni reglas de progresión. Lo construido vive en
-> [plaza.md](plaza.md); los materiales, en [recursos.md](recursos.md).
+> la ficha de la plaza; los materiales, en [recursos.md](recursos.md).
 
 ## 1. Qué es
 
@@ -19,8 +19,8 @@ existiera.
 
 | Elemento | Estado |
 |---|---|
-| **Plaza principal · 10 variantes** | Documentada · [ficha](plaza.md) |
-| **Primera misión · taburetes** | Drops, ghosts y construcción uno a uno; persistencia pendiente · [plaza.md](plaza.md) §7 |
+| **Plaza principal · 10 variantes** | Documentada · la ficha de la plaza |
+| **Primera misión · taburetes** | Drops, ghosts y construcción uno a uno; persistencia pendiente · la ficha de la plaza §7 |
 | **Madera, piedra y musgo** | Madera visible al empezar; piedra y musgo por descubrir · [ficha](recursos.md) |
 | **Resto de elementos del pueblo** | Sin definir |
 | **Mecánicas del pueblo** | Primera misión documentada; resto por definir |
@@ -38,7 +38,7 @@ La plaza principal Nv. 1 está construida con módulos CC0 de Rgsdev. Tiene plat
 piedra, cuatro accesos, barandilla, bancos y hoguera. Se puede orbitar en el taller, pero
 todavía no tiene comportamiento de juego.
 
-- Ficha completa: [plaza.md](plaza.md).
+- Ficha completa: la ficha de la plaza.
 - Vista: [El taller · El pueblo](../index.html#pueblo-plaza), dentro de «Plaza principal».
 - Assets y licencia: [assets.md](assets.md).
 

@@ -173,7 +173,7 @@ variantes que no usa la plaza— permanece en `ExternalAssetsLibrary/` y no se s
 - La escena normaliza y compone los módulos; no usa primitivas como sustituto de la
   geometría modular.
 - Vista: [El taller · El pueblo](../index.html#pueblo-plaza), dentro de «Plaza principal».
-- Ficha: [plaza.md](plaza.md).
+- Ficha: la ficha de la plaza.
 
 ## 3. Terreno modular · árboles del desfiladero
 

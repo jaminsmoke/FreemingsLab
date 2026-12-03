@@ -112,7 +112,7 @@ La **primera misión** ya usa el contador de madera: los dos drops se recogen so
 chip sube de 0 a 1 y a 2. Los dos taburetes aparecen en ghost con su **botón de mundo**
 —proyectado sobre cada asiento, con 6 px de aire si la cámara los alinea— y se construyen
 **uno a uno**; la ficha sigue teniendo sus propias tarjetas. El hueco de
-objetivos narrativos todavía no se pinta. Su diseño vive en [plaza.md](plaza.md) §7.
+objetivos narrativos todavía no se pinta. Su diseño vive en la ficha de la plaza §7.
 
 ## 4. Fuera de esta ficha
 

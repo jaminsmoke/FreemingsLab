@@ -2,7 +2,7 @@ import { marked } from "marked";
 
 marked.setOptions({ gfm: true, breaks: false });
 
-const DEFAULT_DOC = "documentacion/plaza.md";
+const DEFAULT_DOC = "documentacion/colono.md";
 
 const state = {
   path: DEFAULT_DOC,

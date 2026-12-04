@@ -46,6 +46,19 @@ const sizes = {
 let exportSize = sizes["4:3"];
 let background = "ink";
 
+const bounds = new THREE.Box3(
+  new THREE.Vector3(-PUEBLO_GROUND.size / 2, 0, -PUEBLO_GROUND.size / 2),
+  new THREE.Vector3(PUEBLO_GROUND.size / 2, PUEBLO_GROUND.height, PUEBLO_GROUND.size / 2),
+);
+const corners = [];
+for (const x of [bounds.min.x, bounds.max.x]) {
+  for (const y of [bounds.min.y, bounds.max.y]) {
+    for (const z of [bounds.min.z, bounds.max.z]) {
+      corners.push(new THREE.Vector3(x, y, z));
+    }
+  }
+}
+
 scene.fog = new THREE.Fog(INK, 320, 640);
 
 function applyBackground() {
@@ -77,19 +90,55 @@ function applyLight(preset) {
   }
 }
 
-function updateCamera() {
+function placeCamera(distance) {
   const targetY = PUEBLO_PLAZA_Y;
   const cos = Math.cos(view.pitch);
   camera.position.set(
-    view.distance * cos * Math.sin(view.yaw),
-    targetY + view.distance * Math.sin(view.pitch),
-    view.distance * cos * Math.cos(view.yaw),
+    distance * cos * Math.sin(view.yaw),
+    targetY + distance * Math.sin(view.pitch),
+    distance * cos * Math.cos(view.yaw),
   );
   camera.lookAt(0, targetY, 0);
+  camera.updateMatrixWorld();
+}
+
+function updateCamera() {
+  placeCamera(view.distance);
   const orbit = document.getElementById("cam-orbit");
   const distance = document.getElementById("cam-distance");
   if (orbit) orbit.textContent = `${view.yaw.toFixed(2)} / ${view.pitch.toFixed(2)}`;
   if (distance) distance.textContent = String(Math.round(view.distance));
+}
+
+function fitsAt(distance, aspect) {
+  const previousAspect = camera.aspect;
+  camera.aspect = aspect;
+  camera.updateProjectionMatrix();
+  placeCamera(distance);
+  const fits = corners.every((corner) => {
+    const point = corner.clone().project(camera);
+    return Math.abs(point.x) <= 0.94 && Math.abs(point.y) <= 0.94;
+  });
+  camera.aspect = previousAspect;
+  camera.updateProjectionMatrix();
+  return fits;
+}
+
+function fitDistance(aspect) {
+  let low = 40;
+  let high = 700;
+  for (let i = 0; i < 26; i++) {
+    const mid = (low + high) / 2;
+    if (fitsAt(mid, aspect)) high = mid;
+    else low = mid;
+  }
+  return Math.min(620, Math.max(60, high));
+}
+
+/** Encaja el terreno completo en el encuadre actual. */
+function fitView(aspect = camera.aspect) {
+  view.distance = fitDistance(aspect);
+  updateCamera();
 }
 
 function render() {
@@ -108,28 +157,47 @@ function resize() {
 
 let drag = null;
 canvas.addEventListener("pointerdown", (event) => {
-  drag = { x: event.clientX, y: event.clientY };
-  canvas.setPointerCapture(event.pointerId);
+  if (event.button !== 0) return;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  canvas.setPointerCapture?.(event.pointerId);
+  canvas.focus?.();
+  event.preventDefault();
 });
-canvas.addEventListener("pointermove", (event) => {
-  if (!drag) return;
+
+window.addEventListener("pointermove", (event) => {
+  if (!drag || event.pointerId !== drag.id) return;
   view.yaw -= (event.clientX - drag.x) * 0.005;
   view.pitch = Math.max(0.12, Math.min(1.35, view.pitch + (event.clientY - drag.y) * 0.004));
-  drag = { x: event.clientX, y: event.clientY };
+  drag.x = event.clientX;
+  drag.y = event.clientY;
   updateCamera();
   render();
 });
-canvas.addEventListener("pointerup", () => {
+
+function endDrag(event) {
+  if (!drag) return;
+  if (event?.pointerId !== undefined && event.pointerId !== drag.id) return;
+  try {
+    canvas.releasePointerCapture(drag.id);
+  } catch {}
+  drag = null;
+}
+
+window.addEventListener("pointerup", endDrag);
+window.addEventListener("pointercancel", endDrag);
+window.addEventListener("blur", () => {
   drag = null;
 });
-canvas.addEventListener("pointercancel", () => {
+canvas.addEventListener("lostpointercapture", () => {
   drag = null;
 });
+canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+
 canvas.addEventListener(
   "wheel",
   (event) => {
     event.preventDefault();
-    view.distance = Math.max(32, Math.min(260, view.distance + event.deltaY * 0.18));
+    view.distance = Math.max(40, Math.min(520, view.distance + event.deltaY * 0.18));
     updateCamera();
     render();
   },
@@ -144,7 +212,7 @@ function setPressed(container, value, attribute) {
 
 document.getElementById("reset")?.addEventListener("click", () => {
   Object.assign(view, DEFAULT_VIEW);
-  updateCamera();
+  fitView();
   render();
 });
 
@@ -180,16 +248,21 @@ function exportPng() {
   const { w, h } = exportSize;
   const previous = renderer.getSize(new THREE.Vector2());
   const previousAspect = camera.aspect;
+  const previousDistance = view.distance;
 
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  view.distance = fitDistance(camera.aspect);
+  placeCamera(view.distance);
   renderer.render(scene, camera);
   const dataUrl = canvas.toDataURL("image/png");
 
   renderer.setSize(previous.x, previous.y, false);
   camera.aspect = previousAspect;
   camera.updateProjectionMatrix();
+  view.distance = previousDistance;
+  updateCamera();
   render();
 
   const link = document.createElement("a");
@@ -213,5 +286,8 @@ new ResizeObserver(resize).observe(canvas);
 
 applyBackground();
 applyLight("tarde");
-updateCamera();
-requestAnimationFrame(resize);
+requestAnimationFrame(() => {
+  resize();
+  fitView();
+  render();
+});

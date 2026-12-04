@@ -175,6 +175,7 @@ button { font: inherit; }
 .plate-head { display: flex; justify-content: space-between; padding: 10px 14px; color: #8fa0a8; font: 600 10px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
 .plate canvas { width: 100%; height: 520px; display: block; cursor: grab; touch-action: none; }
 .plate canvas:active { cursor: grabbing; }
+.plate canvas:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .plate-foot { display: flex; justify-content: space-between; padding: 10px 14px; color: #6f858f; font: 500 10px/1 var(--mono); border-top: 1px solid #223036; }
 
 .inspector { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; }

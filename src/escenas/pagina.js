@@ -14,10 +14,12 @@ const spec = SCENES[requested] ?? SCENES.terreno;
 const view = params.get("vista") ?? spec.views[0].id;
 const background = params.get("fondo") === "transparente" ? "transparent" : "ink";
 const captureMode = params.get("captura") === "1";
+const embedMode = params.get("embed") === "1";
 
 document.title = `Freemings Lab · ${spec.title}`;
 document.body.dataset.scene = spec.id;
 if (captureMode) document.body.classList.add("capture");
+if (embedMode) document.body.classList.add("embed");
 
 document.getElementById("scene-crumb").textContent = spec.title;
 document.getElementById("scene-meta").textContent = "3 vistas · PNG 1800 × 1350";

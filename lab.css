@@ -544,6 +544,18 @@ body.capture .scene-main { display: block; }
 body.capture .plate { border: 0; }
 body.capture .plate-stage { width: 100vw; height: 100vh; }
 
+/* Modo embed: el frame 3D suelto, para Notion. */
+body.embed { display: block; min-height: 100vh; background: #11181c; }
+body.embed .scene-top,
+body.embed .scene-head,
+body.embed .inspector,
+body.embed .plate-head,
+body.embed .plate-foot { display: none; }
+body.embed .scene-body { display: block; padding: 0; min-height: 100vh; }
+body.embed .scene-main { display: block; }
+body.embed .plate { height: 100vh; border: 0; }
+body.embed .plate-stage { height: 100vh; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .lab-body { grid-template-columns: 200px minmax(0, 1fr); }

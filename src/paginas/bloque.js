@@ -10,6 +10,7 @@ const params = new URLSearchParams(window.location.search);
 const requested = params.get("bloque") ?? BLOCKS[0].key;
 const block = BLOCKS.find((entry) => entry.key === requested) ?? BLOCKS[0];
 const captureMode = params.get("captura") === "1";
+const embedMode = params.get("embed") === "1";
 
 const topName = block.topMaterial?.name ?? block.name;
 const wallName = block.wallMaterial?.name ?? block.name;
@@ -17,6 +18,7 @@ const downloadName = `bloque-${block.key}.png`;
 
 document.title = `Freemings Lab · ${block.name}`;
 if (captureMode) document.body.classList.add("capture");
+if (embedMode) document.body.classList.add("embed");
 
 document.getElementById("block-crumb").textContent = block.name;
 document.getElementById("block-title").textContent = block.name;

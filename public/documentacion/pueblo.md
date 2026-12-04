@@ -40,7 +40,7 @@ todavía no tiene comportamiento de juego.
 
 - Ficha completa: la ficha de la plaza.
 - Vista: [El taller · El pueblo](../index.html#pueblo-plaza), dentro de «Plaza principal».
-- Assets y licencia: [assets.md](assets.md).
+- Assets y licencia: assets externos.
 
 ## 4. Recursos
 
@@ -77,7 +77,7 @@ No se implementa nada de esta lista hasta acordarlo.
 
 - [Plaza principal · Nv. 1](plaza.md).
 - [Recursos](recursos.md).
-- [Assets externos](assets.md).
+- Assets externos.
 - [El taller · El pueblo](../index.html#pueblo-plaza).
 - Prototipo anterior, solo histórico:
   [pueblo-prototipo-2026-11-29.md](../archivo/documentacion/pueblo-prototipo-2026-11-29.md).

@@ -69,4 +69,4 @@ Nada de eso se implementa todavía. Cuando se defina, se añadirá aquí y en la
 
 - Fuente: `src/game/pueblo/resources.ts`.
 - Ficha de la plaza: la ficha de la plaza.
-- Assets: [assets.md](assets.md).
+- Assets: assets externos.

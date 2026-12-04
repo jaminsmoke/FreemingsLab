@@ -139,7 +139,7 @@ la mochila ensancha a B y el farol funde el brazo de C.
 [El taller · Silueta 64](../index.html#silueta): **34 × 53 px de tinta** (862 px, 21% de la caja). El casco
 conserva la badana y la lámpara; el pico pasó al asset KayKit de acero y madera y ya no se
 confunde con un brazo. A sigue siendo la base del colono. El pico externo es CC0 y está
-registrado en [assets.md](assets.md); el casco y la lámpara siguen siendo geometría propia.
+registrado en assets externos; el casco y la lámpara siguen siendo geometría propia.
 
 **D2c · herramientas (2026-11-29):** el pico cambia de espalda a manos con un blend de
 ~0,14 s al empezar y terminar de cavar, y hay un squash de aterrizaje de 0,22 s tras una

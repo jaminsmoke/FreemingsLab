@@ -6,6 +6,7 @@
  */
 
 import { FAMILIAS, FAMILIA_ORDER } from "./datos/familias.js";
+import { BLOCKS } from "./datos/bloques.js";
 
 const ITEMS = [
   {
@@ -122,6 +123,25 @@ const ITEMS = [
   },
 ];
 
+const BLOCK_ITEMS = BLOCKS.map((block) => ({
+  id: `bloque-${block.key}`,
+  cat: "block",
+  family: "bloque",
+  title: block.name,
+  desc: `Cubo de 1 × 1 × 1 · ${block.hardness} · ${block.topMaterial?.name ?? block.name} en la tapa.`,
+  thumb: `./galeria/bloque-${block.key}.jpg`,
+  href: `./bloque.html?bloque=${block.key}`,
+  type: "block",
+  action: "Abrir bloque",
+  meta: [String(block.order).padStart(2, "0"), block.hardness.toUpperCase()],
+  rows: [
+    ["Dureza", block.hardness],
+    ["Tapa", block.topMaterial ? `${block.topMaterial.name} · ${block.topMaterial.origin}` : block.name],
+    ["Paredes", block.wallMaterial ? `${block.wallMaterial.name} · ${block.wallMaterial.origin}` : block.name],
+    ["PBR", block.pbr],
+  ],
+}));
+
 const CATEGORIES = [
   { id: "live", label: "Galería en vivo", tile: "photo" },
   { id: "editor", label: "Editor", tile: "editor" },
@@ -139,9 +159,8 @@ const SECTIONS = {
     {
       id: "bloques",
       title: "Bloques",
-      open: false,
-      items: [],
-      note: "Bloques, materiales y fichas. Llegan en el siguiente paso.",
+      open: true,
+      items: BLOCK_ITEMS,
     },
   ],
   editor: [
@@ -205,6 +224,7 @@ function card(item) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "card";
+  button.classList.toggle("is-block", item.type === "block");
   button.setAttribute("aria-current", String(selected?.id === item.id));
   button.innerHTML = `
     <img src="${item.thumb}" alt="" />
@@ -271,7 +291,7 @@ function renderDetail() {
     return;
   }
 
-  const action = "Abrir escena";
+  const action = selected.action ?? "Abrir escena";
   detail.innerHTML = `
     <img src="${selected.thumb}" alt="" />
     <h2>${selected.title}</h2>

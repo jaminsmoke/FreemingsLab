@@ -36,3 +36,51 @@ export const PLAZA_MATERIALS = [
   { label: "Muro y esquinas", block: BLOCK_MATERIALS.stone, face: "side" },
   { label: "Rampas del Nv. 1", block: BLOCK_MATERIALS.planks, face: "top" },
 ];
+
+const fmt = (value, digits = 2) => value.toFixed(digits).replace(".", ",");
+
+const materialByTexture = (texture) =>
+  MATERIALS.find((entry) => entry.texture === texture) ?? null;
+
+/** Los catorce bloques de la biblioteca, con la ficha que pinta la escena. */
+export const BLOCKS = Object.entries(BLOCK_MATERIALS).map(([key, block], index) => {
+  const top = materialByTexture(block.topTexture);
+  const wall = materialByTexture(block.sideTexture);
+  const mapped = [];
+  if (block.topNormal || block.topRoughnessMap) mapped.push("tapa");
+  if (block.sideNormal || block.sideRoughnessMap) mapped.push("paredes");
+  return {
+    key,
+    order: index + 1,
+    id: block.id,
+    name: block.name,
+    top: block.top,
+    wall: block.side,
+    topTexture: block.topTexture,
+    wallTexture: block.sideTexture,
+    topNormal: block.topNormal ?? null,
+    wallNormal: block.sideNormal ?? null,
+    topRoughnessMap: block.topRoughnessMap ?? null,
+    wallRoughnessMap: block.sideRoughnessMap ?? null,
+    topMaterial: top,
+    wallMaterial: wall,
+    hardness: block.dureza,
+    roughness: block.roughness,
+    metalness: block.metalness,
+    emissive: block.emissive ?? 0,
+    emissiveIntensity: block.emissiveIntensity ?? 1,
+    emissiveMap: block.emissiveMap ?? null,
+    anisotropy: block.anisotropy ?? 0,
+    anisotropyRotation: block.anisotropyRotation ?? 0,
+    clearcoat: block.clearcoat ?? 0,
+    clearcoatRoughness: block.clearcoatRoughness ?? 0,
+    sheen: block.sheen ?? 0,
+    sheenColor: block.sheenColor ?? 0xffffff,
+    sheenRoughness: block.sheenRoughness ?? 1,
+    ior: block.ior ?? 1.5,
+    normalScale: block.normalScale ?? 1,
+    maps: mapped.length ? `normal + rugosidad · ${mapped.join(" y ")}` : "albedo",
+    pbr: `rugosidad ${fmt(block.roughness)} · metal ${block.metalness === 0 ? "0" : fmt(block.metalness, 2)}`,
+  };
+});
+

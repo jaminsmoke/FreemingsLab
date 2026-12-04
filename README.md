@@ -22,6 +22,13 @@ escena tiene su módulo en `src/escenas/` y tres vistas descargables en `public/
 - `hud` — las piezas del HUD a tamaño real.
 - `menus` — menú principal, pausa y ajustes.
 
+## Bloques
+
+La biblioteca de los 14 bloques vive en la sección **Bloques** del launcher. Cada ficha abre
+`bloque.html?bloque=<key>`, con el cubo de 1 × 1 × 1 en 3D, sus vistas de tapa y paredes, la
+dureza, el PBR y un PNG 1800 × 1350 para Notion. Los cubos se renderizan desde los materiales
+del motor; las imágenes de tarjeta y descarga están en `public/galeria/bloque-<key>.*`.
+
 ## Desarrollo
 
 ```sh

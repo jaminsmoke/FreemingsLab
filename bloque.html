@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freemings Lab · Bloque</title>
+    <link rel="stylesheet" href="./lab.css" />
+  </head>
+  <body class="scene">
+    <header class="scene-top">
+      <a class="scene-back" href="./">← Launcher</a>
+      <div class="scene-crumb">Bloques / <b id="block-crumb">…</b></div>
+      <div class="scene-meta">Cubo 1 × 1 × 1 · PNG 1800 × 1350</div>
+    </header>
+
+    <div class="scene-body">
+      <main class="scene-main">
+        <div class="scene-head">
+          <h1 id="block-title">…</h1>
+          <p id="block-desc"></p>
+        </div>
+
+        <figure class="plate" style="margin: 0">
+          <div class="plate-head">
+            <span id="block-plate">Bloque · catálogo</span>
+            <span>1800 × 1350 · PNG</span>
+          </div>
+          <div class="plate-stage" id="block-stage">
+            <canvas id="block-canvas" tabindex="0" aria-label="Bloque en 3D"></canvas>
+          </div>
+          <figcaption class="plate-foot">
+            <span>Arrastra para girar · rueda para acercarte</span>
+            <span id="block-bg">Fondo papel</span>
+          </figcaption>
+        </figure>
+      </main>
+
+      <aside class="inspector" id="block-inspector"></aside>
+    </div>
+
+    <script type="module" src="./src/paginas/bloque.js"></script>
+  </body>
+</html>

@@ -9,6 +9,7 @@ export const FAMILIAS = {
   personaje: { label: "Personaje", plural: "Personajes" },
   asset: { label: "Asset", plural: "Assets" },
   interfaz: { label: "Interfaz", plural: "Interfaz" },
+  bloque: { label: "Bloque", plural: "Bloques" },
 };
 
 export const FAMILIA_ORDER = ["mapa", "personaje", "asset", "interfaz"];

@@ -118,6 +118,7 @@ button { font: inherit; }
   min-width: 0;
 }
 .card img { width: 100%; height: 96px; object-fit: cover; display: block; background: #11181c; }
+.card.is-block img { height: 120px; object-fit: contain; background: var(--paper); }
 .card .name { font: 600 12px/1.2 var(--sans); }
 .card .meta { display: flex; justify-content: space-between; font: 500 9px/1 var(--mono); color: var(--muted); }
 .card-family {
@@ -292,6 +293,42 @@ button { font: inherit; }
   text-transform: uppercase;
 }
 .scene-thumb:hover { border-color: var(--blue); }
+
+/* ---------- Ficha del bloque ---------- */
+.block-download {
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.block-download img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--paper);
+  display: block;
+}
+.block-download span {
+  display: block;
+  margin-top: 4px;
+  font: 600 8px/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.block-download:hover { border-color: var(--blue); }
+.block-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.block-links a {
+  border: 1px solid var(--line);
+  padding: 5px 6px;
+  font: 500 10px/1.2 var(--sans);
+  color: var(--muted);
+  text-decoration: none;
+}
+.block-links a:hover { border-color: var(--blue); color: var(--ink); }
+.block-links a[aria-current="true"] { border-color: var(--blue); color: var(--ink); background: rgba(29, 53, 87, 0.06); }
 
 /* ---------- Escenas de interfaz ---------- */
 .scene-screen { position: absolute; inset: 0; overflow: hidden; background: #10181c; }

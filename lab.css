@@ -85,12 +85,12 @@ button { font: inherit; }
 .cat em { position: absolute; z-index: 1; top: 10px; right: 10px; font: 600 9px/1 var(--mono); color: #fff; border: 1px solid rgba(255, 255, 255, 0.5); padding: 3px 5px; font-style: normal; }
 .cat[aria-current="true"] { border-color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
 
-.lab-mid { min-width: 0; display: flex; flex-direction: column; }
+.lab-mid { min-width: 0; display: flex; flex-direction: column; border-left: 1px solid var(--line); padding-left: 22px; }
 .lab-mid-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .lab-mid-head h1 { margin: 0; font: 700 26px/1 var(--sans); letter-spacing: -0.03em; }
 .lab-mid-head span { font: 600 10px/1 var(--mono); letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
 
-.lab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-content: start; }
+.lab-grid { display: flex; flex-direction: column; min-width: 0; }
 
 .card {
   border: 1px solid var(--line);
@@ -192,6 +192,41 @@ button { font: inherit; }
 .export { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 .export .note { color: var(--muted); font: 500 10px/1.4 var(--mono); text-align: center; }
 
+/* ---------- Secciones plegables ---------- */
+.lab-section { border-top: 1px solid var(--line); }
+.lab-section:first-child { border-top: 0; }
+.lab-section > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 2px;
+  cursor: pointer;
+  user-select: none;
+}
+.lab-section > summary::-webkit-details-marker { display: none; }
+.lab-section > summary .chev {
+  font: 700 14px/1 var(--mono);
+  color: var(--muted);
+  transition: transform 120ms ease;
+}
+.lab-section[open] > summary .chev { transform: rotate(90deg); }
+.lab-section > summary h2 { margin: 0; font: 700 17px/1 var(--sans); letter-spacing: -0.02em; }
+.lab-section > summary em {
+  font: 600 9px/1 var(--mono);
+  font-style: normal;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 3px 5px;
+}
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
+  padding: 2px 0 18px;
+}
 /* ---------- Galería de la ficha ---------- */
 .lab-gallery { margin-top: 10px; }
 .lab-gallery h3 {

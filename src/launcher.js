@@ -1,8 +1,8 @@
 /**
- * Launcher del lab: categorías, tarjetas y detalle.
+ * Launcher del lab: categorías, secciones plegables y detalle.
  *
- * Cada escena lleva su propia galería estática en la ficha (perspectivas ya
- * renderizadas); no hay una sección de galería aparte.
+ * La galería en vivo agrupa secciones (Escenas, Bloques…) y cada escena lleva
+ * su propia galería estática en la ficha.
  */
 
 const ITEMS = [
@@ -30,14 +30,40 @@ const ITEMS = [
 ];
 
 const CATEGORIES = [
-  { id: "live", label: "Escenas en vivo", tile: "photo" },
+  { id: "live", label: "Galería en vivo", tile: "photo" },
   { id: "editor", label: "Editor", tile: "editor" },
   { id: "guides", label: "Guías", tile: "guide" },
 ];
 
-const NOTES = {
-  editor: "El editor llega en el segundo paso: props, materiales y guardado de escena.",
-  guides: "Las guías llegan en el segundo paso: cómo se monta y se exporta una escena.",
+const SECTIONS = {
+  live: [
+    { id: "escenas", title: "Escenas", open: true, items: ITEMS.filter((item) => item.cat === "live") },
+    {
+      id: "bloques",
+      title: "Bloques",
+      open: false,
+      items: [],
+      note: "Bloques, materiales y fichas. Llegan en el siguiente paso.",
+    },
+  ],
+  editor: [
+    {
+      id: "editor",
+      title: "Editor",
+      open: true,
+      items: [],
+      note: "Props, materiales y guardado de escena. Llega en el siguiente paso.",
+    },
+  ],
+  guides: [
+    {
+      id: "guias",
+      title: "Guías",
+      open: true,
+      items: [],
+      note: "Cómo se monta y se exporta una escena. Llegan en el siguiente paso.",
+    },
+  ],
 };
 
 const cats = document.getElementById("cats");
@@ -78,45 +104,65 @@ function renderCats() {
   }
 }
 
+function card(item) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "card";
+  button.setAttribute("aria-current", String(selected?.id === item.id));
+  button.innerHTML = `
+    <img src="${item.thumb}" alt="" />
+    <div class="name">${item.title}</div>
+    <div class="meta"><span>${item.meta[0]}</span><span>${item.meta[1]}</span></div>
+  `;
+  button.addEventListener("click", () => {
+    selected = item;
+    render();
+  });
+  button.addEventListener("dblclick", () => {
+    window.location.href = item.href;
+  });
+  return button;
+}
+
 function renderGrid() {
   grid.innerHTML = "";
-  const items = ITEMS.filter((item) => item.cat === activeCat);
   const cat = CATEGORIES.find((entry) => entry.id === activeCat);
-  gridTitle.textContent = cat.label === "Escenas en vivo" ? "Escenas de documentación" : cat.label;
-  gridCount.textContent = `${String(items.length).padStart(2, "0")} disponible${items.length === 1 ? "" : "s"}`;
+  const sections = SECTIONS[activeCat] ?? [];
+  const total = sections.reduce((sum, section) => sum + section.items.length, 0);
 
-  if (!items.length) {
-    const note = document.createElement("p");
-    note.className = "note";
-    note.textContent = NOTES[activeCat] ?? "Todavía no hay nada aquí.";
-    grid.append(note);
-    return;
-  }
+  gridTitle.textContent = cat.label;
+  gridCount.textContent = `${String(sections.length).padStart(2, "0")} sección${sections.length === 1 ? "" : "es"} · ${String(total).padStart(2, "0")} ficha${total === 1 ? "" : "s"}`;
 
-  for (const item of items) {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "card";
-    card.setAttribute("aria-current", String(selected?.id === item.id));
-    card.innerHTML = `
-      <img src="${item.thumb}" alt="" />
-      <div class="name">${item.title}</div>
-      <div class="meta"><span>${item.meta[0]}</span><span>${item.meta[1]}</span></div>
+  for (const section of sections) {
+    const details = document.createElement("details");
+    details.className = "lab-section";
+    details.open = section.open;
+
+    const summary = document.createElement("summary");
+    summary.innerHTML = `
+      <span class="chev" aria-hidden="true">›</span>
+      <h2>${section.title}</h2>
+      <em>${section.items.length ? String(section.items.length).padStart(2, "0") : "—"}</em>
     `;
-    card.addEventListener("click", () => {
-      selected = item;
-      render();
-    });
-    card.addEventListener("dblclick", () => {
-      window.location.href = item.href;
-    });
-    grid.append(card);
-  }
+    details.append(summary);
 
-  const more = document.createElement("div");
-  more.className = "card new";
-  more.textContent = "6 escenas más\nen el paso 2";
-  grid.append(more);
+    const body = document.createElement("div");
+    body.className = "section-grid";
+    if (!section.items.length) {
+      const note = document.createElement("p");
+      note.className = "note";
+      note.textContent = section.note ?? "Todavía no hay nada aquí.";
+      body.append(note);
+    } else {
+      for (const item of section.items) body.append(card(item));
+      const more = document.createElement("div");
+      more.className = "card new";
+      more.textContent = "6 escenas más\nen el siguiente paso";
+      body.append(more);
+    }
+    details.append(body);
+    grid.append(details);
+  }
 }
 
 function openLightbox(entry) {
@@ -137,7 +183,7 @@ function renderDetail() {
   if (!selected) {
     detail.innerHTML = `
       <h2>${CATEGORIES.find((c) => c.id === activeCat)?.label ?? "Lab"}</h2>
-      <p>${NOTES[activeCat] ?? "Elige una tarjeta para ver su ficha."}</p>
+      <p>Elige una tarjeta para ver su ficha.</p>
     `;
     selection.innerHTML = "Sin selección";
     open.setAttribute("href", "#");
@@ -176,7 +222,7 @@ function renderDetail() {
     });
   }
 
-  selection.innerHTML = `Seleccionada <b>${selected.title}</b> · escena en vivo`;
+  selection.innerHTML = `Seleccionada <b>${selected.title}</b> · galería en vivo`;
   open.setAttribute("href", selected.href);
   open.textContent = "Abrir";
   open.removeAttribute("aria-disabled");

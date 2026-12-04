@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 
 /**
- * El taller se publica en GitHub Pages bajo /FreemingsLab/; en local, en la raíz.
+ * El lab se publica en GitHub Pages bajo /FreemingsLab/; en local, en la raíz.
  * `BASE_PATH` lo fija el workflow de despliegue.
  */
 export default defineConfig({
@@ -11,9 +11,12 @@ export default defineConfig({
     assetsDir: "bundle",
     rollupOptions: {
       input: {
-        taller: "index.html",
+        launcher: "index.html",
+        escena: "escena.html",
+        galeria: "galeria/terreno.html",
         portada: "portada.html",
         documentacion: "documentacion.html",
+        legacy: "legacy.html",
       },
     },
   },

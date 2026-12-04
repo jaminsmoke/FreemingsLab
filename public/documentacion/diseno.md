@@ -443,7 +443,7 @@ interface LevelDef {
 ## 16. Dónde vive el plan
 
 El plan ya no se mantiene en roadmaps separados. El alcance vigente del pueblo vive en
-la ficha de la plaza, [`recursos.md`](recursos.md) y [`pueblo.md`](pueblo.md); este documento
+la ficha de la plaza, `recursos.md` y [`pueblo.md`](pueblo.md); este documento
 conserva las decisiones de identidad, flujo y cáscara, y cada elemento anota su siguiente paso
 en su página cuando se aborda.
 

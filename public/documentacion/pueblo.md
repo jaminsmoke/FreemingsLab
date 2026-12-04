@@ -3,7 +3,7 @@
 > Estado: **la plaza principal Nv. 1 es el único elemento definido** (2026-11-29). El pueblo
 > tendrá más secciones, pero todavía no se han diseñado. Este documento no inventa
 > edificios, costes, niveles ni reglas de progresión. Lo construido vive en
-> la ficha de la plaza; los materiales, en [recursos.md](recursos.md).
+> la ficha de la plaza; los materiales, en `recursos.md`.
 
 ## 1. Qué es
 
@@ -21,7 +21,7 @@ existiera.
 |---|---|
 | **Plaza principal · 10 variantes** | Documentada · la ficha de la plaza |
 | **Primera misión · taburetes** | Drops, ghosts y construcción uno a uno; persistencia pendiente · la ficha de la plaza §7 |
-| **Madera, piedra y musgo** | Madera visible al empezar; piedra y musgo por descubrir · [ficha](recursos.md) |
+| **Madera, piedra y musgo** | Madera visible al empezar; piedra y musgo por descubrir · la ficha de recursos |
 | **Resto de elementos del pueblo** | Sin definir |
 | **Mecánicas del pueblo** | Primera misión documentada; resto por definir |
 | **Costes y economía** | Coste de obra en madera definido; economía general sin definir |
@@ -47,7 +47,7 @@ todavía no tiene comportamiento de juego.
 Madera, piedra y musgo existen como nombres, colores y presencia en el HUD. Su obtención,
 coste, capacidad y persistencia **no están definidos**.
 
-- Ficha completa: [recursos.md](recursos.md).
+- Ficha completa: `recursos.md`.
 - Fuente única: `src/game/pueblo/resources.ts`.
 
 ## 5. Cómo se trabaja el pueblo
@@ -76,7 +76,7 @@ No se implementa nada de esta lista hasta acordarlo.
 ## 7. Referencias
 
 - [Plaza principal · Nv. 1](plaza.md).
-- [Recursos](recursos.md).
+- Recursos.
 - Assets externos.
 - [El taller · El pueblo](../index.html#pueblo-plaza).
 - Prototipo anterior, solo histórico:

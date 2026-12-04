@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Documentación viva de Freemings: diseño del pueblo, identidad, assets externos y changelogs del taller."
+      content="La documentación de Freemings vive en Notion. El taller publica la galería y las escenas."
     />
     <title>Freemings · Documentación</title>
     <link rel="stylesheet" href="./taller.css" />
@@ -27,106 +27,19 @@
     <a class="skip" href="#content">Saltar al contenido</a>
 
     <div class="app">
-      <aside class="rail">
-        <div class="rail-intro">
-          <span class="eyebrow">Archivo vivo</span>
-          <p>Diseño del pueblo, identidad, assets y changelogs del proyecto.</p>
-        </div>
-
-        <nav class="docs-groups" aria-label="Documentos">
-          <section class="docs-group" aria-labelledby="docs-contenido">
-            <h2 id="docs-contenido">Diseño del pueblo</h2>
-          </section>
-
-          <section class="docs-group" aria-labelledby="docs-interfaz">
-            <h2 id="docs-interfaz">Interfaz</h2>
-          </section>
-
-          <section class="docs-group" aria-labelledby="docs-referencia">
-            <h2 id="docs-referencia">Referencia</h2>
-          </section>
-
-          <section class="docs-group" aria-labelledby="docs-changelogs">
-            <h2 id="docs-changelogs">Changelogs</h2>
-            <button class="docs-item" type="button" data-doc="documentacion/changelogs/indice-diario.md">
-              <strong>Índice diario</strong>
-              <small>changelogs/indice-diario.md</small>
-            </button>
-            <button class="docs-item" type="button" data-doc="documentacion/changelogs/README.md">
-              <strong>Convención</strong>
-              <small>changelogs/README.md</small>
-            </button>
-            <button class="docs-item" type="button" data-doc="documentacion/changelogs/general/2026-11-29.md">
-              <strong>General · 29 nov</strong>
-              <small>changelogs/general/2026-11-29.md</small>
-            </button>
-            <button class="docs-item" type="button" data-doc="documentacion/changelogs/diseno/2026-11-29.md">
-              <strong>Diseño · 29 nov</strong>
-              <small>changelogs/diseno/2026-11-29.md</small>
-            </button>
-            <button class="docs-item" type="button" data-doc="documentacion/changelogs/contenido/2026-11-29.md">
-              <strong>Contenido · 29 nov</strong>
-              <small>changelogs/contenido/2026-11-29.md</small>
-            </button>
-          </section>
-        </nav>
-
-        <div class="rail-foot">
-          <span class="status"><i class="dot moss"></i>Markdown · vivo</span>
-          <a class="text-link rail-archive" href="./">Volver al taller <span aria-hidden="true">→</span></a>
-        </div>
-      </aside>
-
-      <main class="main">
-        <header class="topbar">
-          <div class="crumbs">
-            <span>Freemings</span><i>/</i><span>Estudio</span><i>/</i><strong>Documentación</strong>
-          </div>
-          <div class="top-actions">
-            <span class="pill"><i class="dot moss"></i>Documentación viva</span>
-            <a class="text-link" href="./">Al taller <span aria-hidden="true">→</span></a>
-          </div>
+      <main class="docs-main" id="content">
+        <header class="docs-head">
+          <span class="eyebrow">Documentación</span>
+          <h1>La documentación vive en Notion</h1>
+          <p class="lede">
+            El taller publica la galería y las escenas. Las fichas, el backlog y los changelogs
+            se mantienen en Notion.
+          </p>
+          <p><a class="button-ghost" href="./">Volver al taller</a></p>
         </header>
-
-        <div class="content" id="content">
-          <section class="section-head" aria-labelledby="docs-title">
-            <div>
-              <p class="eyebrow">Archivo vivo</p>
-              <h1 id="docs-title">Documentación</h1>
-              <p class="lede">
-                Diseño del pueblo, identidad, assets y changelogs. La fuente sigue en
-                <span class="mono">documentacion/</span>; aquí se lee renderizada, en su
-                propia página y sin mezclarse con la galería del taller.
-              </p>
-            </div>
-            <div class="section-tags" aria-label="Etiquetas de la sección">
-              <span class="tag">MD</span>
-              <span class="tag">Live</span>
-              <span class="tag">Docs</span>
-            </div>
-          </section>
-
-          <article class="doc-reader" aria-label="Documento renderizado">
-            <div class="doc-meta">
-              <span id="doc-path">documentacion/changelogs/indice-diario.md</span>
-              <span id="doc-status">Markdown</span>
-            </div>
-            <div class="doc-content" id="doc-content" aria-live="polite">
-              <p class="doc-loading">Cargando el documento…</p>
-            </div>
-          </article>
-        </div>
-
-        <footer class="footer">
-          <span>Freemings · Documentación</span>
-          <span>Plaza principal · 10 variantes · 2026-11-29</span>
-          <span>Documentación viva del proyecto · assets CC0 1.0.</span>
-        </footer>
       </main>
     </div>
 
-    <noscript>La documentación necesita JavaScript para renderizar el Markdown.</noscript>
     <script type="module" src="./src/sitio/shared-header.ts"></script>
-    <script type="module" src="./documentacion.js"></script>
   </body>
 </html>

@@ -3,77 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Freemings Lab · Terreno del pueblo</title>
+    <title>Freemings Lab · Escena</title>
     <link rel="stylesheet" href="./lab.css" />
+    <link rel="stylesheet" href="./src/estilos/pueblo-hud.css" />
   </head>
   <body class="scene">
     <header class="scene-top">
       <a class="scene-back" href="./">← Launcher</a>
-      <div class="scene-crumb">Galería en vivo / <b>Terreno del pueblo</b></div>
-      <div class="scene-meta">3 vistas · PNG 1800 × 1350</div>
+      <div class="scene-crumb">Galería en vivo / <b id="scene-crumb">…</b></div>
+      <div class="scene-meta" id="scene-meta"></div>
     </header>
 
     <div class="scene-body">
       <main class="scene-main">
         <div class="scene-head">
-          <h1>Terreno del pueblo</h1>
-          <p>La meseta, las terrazas y el escarpe. La escena se monta una vez y sus vistas se descargan desde la ficha.</p>
+          <h1 id="scene-title">…</h1>
+          <p id="scene-desc"></p>
         </div>
 
         <figure class="plate" style="margin: 0">
           <div class="plate-head">
-            <span>Plate 02 · terreno</span>
-            <span>1800 × 1350 · PNG</span>
+            <span id="plate-name">…</span>
+            <span id="plate-meta">1800 × 1350 · PNG</span>
           </div>
-          <canvas id="scene-canvas" tabindex="0" aria-label="Terreno del pueblo en 3D"></canvas>
+          <div class="plate-stage" id="scene-stage">
+            <canvas id="scene-canvas" tabindex="0" aria-label="Escena en 3D"></canvas>
+            <div class="scene-screen" id="scene-screen" hidden></div>
+          </div>
           <figcaption class="plate-foot">
-            <span>Arrastra para orbitar · rueda para acercarte</span>
+            <span id="plate-hint"></span>
             <span id="plate-bg">Fondo tinta</span>
           </figcaption>
         </figure>
       </main>
 
-      <aside class="inspector">
-        <h2>Ficha de la escena</h2>
-        <p>La escena se explora en vivo; las tres vistas listas para Notion se descargan aquí.</p>
-
-        <div class="group">
-          <h3>Cámara</h3>
-          <div class="row"><span>Órbita</span><b id="cam-orbit">−0,85 / 0,55</b></div>
-          <div class="row"><span>Distancia</span><b id="cam-distance">150</b></div>
-          <div class="row"><span>Vista</span><span class="field"><button type="button" id="reset">Reiniciar</button></span></div>
-        </div>
-
-        <div class="group">
-          <h3>Luz</h3>
-          <div class="row"><span>Preset</span><span class="field" id="lights"><button type="button" data-light="tarde" aria-pressed="true">Tarde</button><button type="button" data-light="mediodia" aria-pressed="false">Mediodía</button></span></div>
-        </div>
-
-        <div class="group">
-          <h3>Fondo</h3>
-          <div class="row"><span>Color</span><span class="field" id="backgrounds"><button type="button" data-bg="ink" aria-pressed="true">Tinta</button><button type="button" data-bg="paper" aria-pressed="false">Claro</button></span></div>
-        </div>
-
-        <div class="scene-gallery">
-          <h3>Galería · PNG</h3>
-          <div class="scene-thumbs">
-            <a class="scene-thumb" href="./galeria/terreno-perspectiva.png" download="terreno-perspectiva.png">
-              <img src="./galeria/terreno-perspectiva.jpg" alt="" />
-              <span>Perspectiva</span>
-            </a>
-            <a class="scene-thumb" href="./galeria/terreno-mapa.png" download="terreno-mapa.png">
-              <img src="./galeria/terreno-mapa.jpg" alt="" />
-              <span>Mapa</span>
-            </a>
-            <a class="scene-thumb" href="./galeria/terreno-detalle.png" download="terreno-detalle.png">
-              <img src="./galeria/terreno-detalle.jpg" alt="" />
-              <span>Detalle</span>
-            </a>
-          </div>
-        </div>
-      </aside>
+      <aside class="inspector" id="scene-inspector"></aside>
     </div>
 
-    <script type="module" src="./src/escenas/terreno-lab.js"></script>
+    <script type="module" src="./src/escenas/pagina.js"></script>
   </body>
 </html>

@@ -8,6 +8,20 @@ galerías, fichas, capturas y pruebas.
 - Hub: cada escena se monta una vez y se reutiliza.
 - También sirve la portada (`portada.html`) y el aviso de documentación (`documentacion.html`).
 
+## Escenas
+
+El launcher (`index.html`) abre la ventana de escena con `escena.html?escena=<id>`. Cada
+escena tiene su módulo en `src/escenas/` y tres vistas descargables en `public/galeria/`
+(PNG 1800 × 1350 para Notion y JPG 1200 × 900 para miniaturas):
+
+- `rejilla` — la celda, el plano y el apoyo.
+- `terreno` — la meseta, las terrazas y el escarpe.
+- `plaza` — la plaza principal en su nivel completo.
+- `colono` — las cinco clases de Freeming.
+- `pico` — el pico de KayKit a 1:1.
+- `hud` — las piezas del HUD a tamaño real.
+- `menus` — menú principal, pausa y ajustes.
+
 ## Desarrollo
 
 ```sh

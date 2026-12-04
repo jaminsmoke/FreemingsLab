@@ -7,6 +7,21 @@
 
 const ITEMS = [
   {
+    id: "rejilla",
+    cat: "live",
+    title: "Rejilla y bloques",
+    desc: "La celda de 1 × 1 × 1, el plano del pueblo y el apoyo de lo construido.",
+    thumb: "./galeria/rejilla-perspectiva.jpg",
+    href: "./escena.html?escena=rejilla",
+    type: "live",
+    meta: ["01", "PNG · 3D"],
+    rows: [
+      ["Celda", "1 × 1 × 1"],
+      ["Plano", "170 × 170"],
+      ["Vistas", "PNG 1800 × 1350"],
+    ],
+  },
+  {
     id: "terreno",
     cat: "live",
     title: "Terreno del pueblo",
@@ -16,11 +31,85 @@ const ITEMS = [
     type: "live",
     meta: ["02", "PNG · 3D"],
     rows: [
-      ["Salida", "2400 × 1800"],
-      ["Fondo", "tinta / claro"],
-      ["Motor", "activo"],
-      ["Ficha", "Notion · Estructura"],
-    ]
+      ["Plano", "170 × 170"],
+      ["Meseta", "56 × 56"],
+      ["Vistas", "PNG 1800 × 1350"],
+    ],
+  },
+  {
+    id: "plaza",
+    cat: "live",
+    title: "Plaza principal",
+    desc: "La plataforma modular en su nivel completo, con la hoguera y la columnata.",
+    thumb: "./galeria/plaza-perspectiva.jpg",
+    href: "./escena.html?escena=plaza",
+    type: "live",
+    meta: ["03", "PNG · 3D"],
+    rows: [
+      ["Nivel", "10 · Plaza mayor"],
+      ["Huella", "20 × 20"],
+      ["Vistas", "PNG 1800 × 1350"],
+    ],
+  },
+  {
+    id: "colono",
+    cat: "live",
+    title: "El colono",
+    desc: "Las cinco clases en fila, con sus herramientas KayKit y la silueta A de base.",
+    thumb: "./galeria/colono-perspectiva.jpg",
+    href: "./escena.html?escena=colono",
+    type: "live",
+    meta: ["04", "PNG · 3D"],
+    rows: [
+      ["Clases", "5 · base y oficios"],
+      ["Alto", "1,40 unidades"],
+      ["Vistas", "PNG 1800 × 1350"],
+    ],
+  },
+  {
+    id: "pico",
+    cat: "live",
+    title: "Minero · Pico",
+    desc: "El GLTF original de KayKit a escala 1:1 frente a la referencia del colono.",
+    thumb: "./galeria/pico-perspectiva.jpg",
+    href: "./escena.html?escena=pico",
+    type: "live",
+    meta: ["05", "PNG · 3D"],
+    rows: [
+      ["Asset", "pickaxe.gltf · CC0"],
+      ["Escala", "1:1 · 0,70"],
+      ["Vistas", "PNG 1800 × 1350"],
+    ],
+  },
+  {
+    id: "hud",
+    cat: "live",
+    title: "Piezas del HUD",
+    desc: "Recursos, cabecera y ficha a tamaño real, sobre el fondo del pueblo.",
+    thumb: "./galeria/hud-conjunto.jpg",
+    href: "./escena.html?escena=hud",
+    type: "live",
+    meta: ["06", "PNG · UI"],
+    rows: [
+      ["Piezas", "5 · 1:1"],
+      ["Hoja", "pueblo-hud.css"],
+      ["Vistas", "PNG 1800 × 1350"],
+    ],
+  },
+  {
+    id: "menus",
+    cat: "live",
+    title: "Menús",
+    desc: "Menú principal, pausa y ajustes: las capas que envuelven la partida.",
+    thumb: "./galeria/menus-principal.jpg",
+    href: "./escena.html?escena=menus",
+    type: "live",
+    meta: ["07", "PNG · UI"],
+    rows: [
+      ["Capas", "menú · pausa · ajustes"],
+      ["Hoja", "style.css del juego"],
+      ["Vistas", "PNG 1800 × 1350"],
+    ],
   },
 ];
 
@@ -85,7 +174,10 @@ function renderCats() {
     button.setAttribute("aria-current", String(cat.id === activeCat));
     button.innerHTML = `<span class="tile"></span><em>${String(countFor(cat.id)).padStart(2, "0")}</em><strong>${cat.label}</strong>`;
     const tile = button.querySelector(".tile");
-    if (cat.tile === "photo" && tile) tile.style.backgroundImage = `url(${ITEMS[0].thumb})`;
+    if (cat.tile === "photo" && tile) {
+      const cover = ITEMS.find((item) => item.id === "terreno") ?? ITEMS[0];
+      tile.style.backgroundImage = `url(${cover.thumb})`;
+    }
     button.addEventListener("click", () => {
       activeCat = cat.id;
       selected = ITEMS.find((item) => item.cat === activeCat) ?? null;
@@ -146,10 +238,6 @@ function renderGrid() {
       body.append(note);
     } else {
       for (const item of section.items) body.append(card(item));
-      const more = document.createElement("div");
-      more.className = "card new";
-      more.textContent = "6 escenas más\nen el siguiente paso";
-      body.append(more);
     }
     details.append(body);
     grid.append(details);

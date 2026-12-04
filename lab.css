@@ -1,4 +1,10 @@
 /* Lab · mesa de trabajo en papel. Separado de la estética del juego. */
+@font-face {
+  font-family: "Baloo 2";
+  src: url("/fonts/baloo2/baloo2-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
 :root {
   --paper: #f3efe6;
   --panel: #fffdf8;
@@ -9,6 +15,13 @@
   --orange: #c95f2b;
   --mono: "IBM Plex Mono", "Consolas", monospace;
   --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --game: "Baloo 2", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --brand-ink: #10181c;
+  --brand-bone: #f0e4cc;
+  --brand-moss: #7c9a5e;
+  --bone: #f0e4cc;
+  --moss: #7c9a5e;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -173,7 +186,8 @@ button { font: inherit; }
 
 .plate { border: 1px solid var(--ink); background: #11181c; display: flex; flex-direction: column; min-height: 0; }
 .plate-head { display: flex; justify-content: space-between; padding: 10px 14px; color: #8fa0a8; font: 600 10px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
-.plate canvas { width: 100%; height: 520px; display: block; cursor: grab; touch-action: none; }
+.plate-stage { position: relative; height: 520px; background: #11181c; overflow: hidden; }
+.plate canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .plate canvas:active { cursor: grabbing; }
 .plate canvas:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .plate-foot { display: flex; justify-content: space-between; padding: 10px 14px; color: #6f858f; font: 500 10px/1 var(--mono); border-top: 1px solid #223036; }
@@ -264,6 +278,221 @@ button { font: inherit; }
   text-transform: uppercase;
 }
 .scene-thumb:hover { border-color: var(--blue); }
+
+/* ---------- Escenas de interfaz ---------- */
+.scene-screen { position: absolute; inset: 0; overflow: hidden; background: #10181c; }
+.ui-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #10181c;
+  color: var(--bone);
+  font-family: var(--game);
+}
+.ui-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, transparent 42%, rgba(4, 12, 16, 0.5) 100%);
+}
+.ui-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(240, 228, 204, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 228, 204, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 45%, #000 20%, transparent 78%);
+}
+.ui-world {
+  position: absolute;
+  inset: 0;
+  background: url("/galeria/terreno-perspectiva.png") center 44% / 88% no-repeat;
+  opacity: 0.42;
+  filter: saturate(0.85);
+}
+
+/* HUD */
+.hud-layer { position: absolute; inset: 5.5%; z-index: 1; }
+.hud-res { position: absolute; top: 0; right: 0; display: flex; gap: 6px; }
+.hud-head { position: absolute; top: 0; left: 0; }
+.hud-hint { position: absolute; left: 0; bottom: 0; }
+.hud-sheet { position: absolute; right: 0; bottom: 0; width: min(460px, 44%); }
+
+.hud-stage[data-view="conjunto"] .hud-sheet {
+  transform: scale(0.7);
+  transform-origin: right bottom;
+}
+.hud-stage[data-view="recursos"] .hud-head,
+.hud-stage[data-view="recursos"] .hud-hint,
+.hud-stage[data-view="recursos"] .hud-sheet { display: none; }
+.hud-stage[data-view="recursos"] .hud-res {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, -50%) scale(3);
+}
+.hud-stage[data-view="panel"] .hud-head,
+.hud-stage[data-view="panel"] .hud-hint,
+.hud-stage[data-view="panel"] .hud-res { display: none; }
+.hud-stage[data-view="panel"] .hud-sheet {
+  inset: 0;
+  display: grid;
+  width: auto;
+  place-items: center;
+}
+.hud-stage[data-view="panel"] .pueblo-select { transform: scale(1.9); }
+.hud-stage[data-view="recursos"] .ui-world { opacity: 0; filter: none; }
+.hud-stage[data-view="panel"] .ui-world { opacity: 0.12; filter: blur(2px) saturate(0.7); }
+
+body.capture .hud-stage[data-view="conjunto"] .hud-head { transform: scale(1.7); transform-origin: top left; }
+body.capture .hud-stage[data-view="conjunto"] .hud-res { transform: scale(1.7); transform-origin: top right; }
+body.capture .hud-stage[data-view="conjunto"] .hud-hint { transform: scale(1.55); transform-origin: bottom left; }
+body.capture .hud-stage[data-view="conjunto"] .hud-sheet { transform: scale(1.05); transform-origin: right bottom; }
+body.capture .hud-stage[data-view="conjunto"] .ui-world { opacity: 0.3; }
+
+/* Menús */
+.menu-stage .game-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 6%;
+}
+.menu-stage[data-view="principal"] .pause-layer,
+.menu-stage[data-view="principal"] .settings-layer,
+.menu-stage[data-view="pausa"] .menu-layer,
+.menu-stage[data-view="pausa"] .settings-layer,
+.menu-stage[data-view="ajustes"] .menu-layer,
+.menu-stage[data-view="ajustes"] .pause-layer { display: none; }
+
+.menu-stage .menu-panel {
+  min-width: 340px;
+  padding: 32px 32px 26px;
+  border: 1px solid rgba(240, 228, 204, 0.2);
+  background: rgba(11, 18, 22, 0.92);
+  box-shadow: 14px 16px 0 rgba(4, 12, 16, 0.55);
+  text-align: center;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+.menu-stage .menu-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 0;
+}
+.menu-stage .menu-brand-tile {
+  display: block;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  background-size: cover;
+  background-position: center;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.menu-stage .menu-brand-name {
+  color: var(--brand-bone);
+  font: 800 38px/0.85 var(--game);
+  letter-spacing: -0.04em;
+}
+.menu-stage .tagline {
+  margin: 10px 0 0;
+  color: var(--brand-moss);
+  font: 700 11px/1.2 var(--game);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.menu-stage .menu-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 24px;
+}
+.menu-stage .menu-button {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--brand-bone);
+  font: 700 16px/1.2 var(--game);
+  padding: 10px 18px;
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+.menu-stage .menu-button.is-focus {
+  border-color: var(--brand-moss);
+  background: color-mix(in srgb, var(--brand-moss) 18%, transparent);
+  outline: 2px solid var(--brand-bone);
+  outline-offset: 2px;
+}
+.menu-stage .version {
+  margin: 22px 0 0;
+  color: #6f8a99;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.menu-stage .screen-panel {
+  width: min(460px, 100%);
+  padding: 24px 28px;
+  border: 1px solid rgba(143, 208, 255, 0.22);
+  border-radius: 16px;
+  background: rgba(8, 20, 26, 0.94);
+  color: #dceaf4;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+.menu-stage .screen-panel h2 {
+  margin: 0 0 10px;
+  color: #eaf7ff;
+  font-size: 24px;
+}
+.menu-stage .screen-panel .dim {
+  margin: 12px 0 0;
+  color: #7f97a6;
+  font-size: 12px;
+}
+.menu-stage .pause-panel { width: min(300px, 100%); text-align: center; }
+.menu-stage .pause-panel .menu-button,
+.menu-stage .settings-panel .menu-button {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid rgba(143, 208, 255, 0.22);
+}
+.menu-stage .settings-panel { width: min(440px, 100%); }
+.menu-stage .setting-row {
+  display: grid;
+  grid-template-columns: 96px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  color: #dceaf4;
+  font-size: 14px;
+}
+.menu-stage .setting-row input[type="range"] { width: 100%; accent-color: #6fffb0; }
+.menu-stage .setting-row output { color: #9fd8c0; font-variant-numeric: tabular-nums; text-align: right; }
+.menu-stage .setting-row.check { grid-template-columns: 1fr auto; }
+.menu-stage .setting-row.check input[type="checkbox"] { width: 18px; height: 18px; accent-color: #6fffb0; }
+
+/* La captura amplía los paneles, que en vivo caben en el plate. */
+body.capture .menu-layer .menu-panel { transform: scale(2.4); }
+body.capture .pause-layer .screen-panel { transform: scale(2.3); }
+body.capture .settings-layer .screen-panel { transform: scale(1.95); }
+
+/* Modo captura: solo el escenario, sin cáscara del lab. */
+body.capture .scene-top,
+body.capture .scene-head,
+body.capture .inspector,
+body.capture .plate-head,
+body.capture .plate-foot { display: none; }
+body.capture .scene-body { display: block; padding: 0; }
+body.capture .scene-main { display: block; }
+body.capture .plate { border: 0; }
+body.capture .plate-stage { width: 100vw; height: 100vh; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .lab-body { grid-template-columns: 200px minmax(0, 1fr); }
@@ -281,6 +510,6 @@ button { font: inherit; }
   .lab-grid { grid-template-columns: 1fr; }
   .lab-bottom { flex-wrap: wrap; padding: 12px 16px; gap: 10px; }
   .scene-body { grid-template-columns: 1fr; padding: 14px; }
-  .plate canvas { height: 360px; }
+  .plate-stage { height: 360px; }
   .scene-head h1 { font-size: 30px; }
 }

@@ -20,12 +20,7 @@ const ITEMS = [
       ["Fondo", "tinta / claro"],
       ["Motor", "activo"],
       ["Ficha", "Notion · Estructura"],
-    ],
-    gallery: [
-      { label: "Perspectiva", src: "./galeria/terreno-perspectiva.jpg" },
-      { label: "Planta", src: "./galeria/terreno-planta.jpg" },
-      { label: "Detalle", src: "./galeria/terreno-detalle.jpg" },
-    ],
+    ]
   },
 ];
 
@@ -73,10 +68,6 @@ const gridTitle = document.getElementById("grid-title");
 const gridCount = document.getElementById("grid-count");
 const selection = document.getElementById("selection");
 const open = document.getElementById("open");
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightbox-image");
-const lightboxLabel = document.getElementById("lightbox-label");
-const lightboxLink = document.getElementById("lightbox-link");
 
 let activeCat = "live";
 let selected = ITEMS.find((item) => item.cat === activeCat) ?? null;
@@ -165,20 +156,6 @@ function renderGrid() {
   }
 }
 
-function openLightbox(entry) {
-  if (!lightbox) return;
-  lightboxImage.src = entry.src;
-  lightboxImage.alt = entry.label;
-  lightboxLabel.textContent = entry.label;
-  lightboxLink.href = entry.src;
-  lightboxLink.download = entry.src.split("/").pop();
-  lightbox.hidden = false;
-}
-
-function closeLightbox() {
-  if (lightbox) lightbox.hidden = true;
-}
-
 function renderDetail() {
   if (!selected) {
     detail.innerHTML = `
@@ -199,28 +176,10 @@ function renderDetail() {
     <div class="lab-rows">
       ${selected.rows.map(([label, value]) => `<div class="lab-row"><span>${label}</span><b>${value}</b></div>`).join("")}
     </div>
-    <div class="lab-gallery">
-      <h3>Galería</h3>
-      <div class="thumbs">
-        ${(selected.gallery ?? [])
-          .map(
-            (entry, index) =>
-              `<button class="thumb" type="button" data-index="${index}"><img src="${entry.src}" alt="" /><span>${entry.label}</span></button>`,
-          )
-          .join("")}
-      </div>
-    </div>
     <div class="lab-actions">
       <a class="btn primary" href="${selected.href}">${action}</a>
     </div>
   `;
-
-  for (const button of detail.querySelectorAll(".thumb")) {
-    button.addEventListener("click", () => {
-      const entry = selected.gallery[Number(button.dataset.index)];
-      if (entry) openLightbox(entry);
-    });
-  }
 
   selection.innerHTML = `Seleccionada <b>${selected.title}</b> · galería en vivo`;
   open.setAttribute("href", selected.href);
@@ -234,12 +193,5 @@ function render() {
   renderDetail();
 }
 
-lightbox?.addEventListener("click", (event) => {
-  if (event.target === lightbox) closeLightbox();
-});
-document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
-window.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
-});
 
 render();

@@ -9,23 +9,21 @@
   <body class="scene">
     <header class="scene-top">
       <a class="scene-back" href="./">← Launcher</a>
-      <div class="scene-crumb">Escenas / <b>Terreno del pueblo</b></div>
-      <div>
-        <button class="btn primary" id="export">Exportar PNG</button>
-      </div>
+      <div class="scene-crumb">Galería en vivo / <b>Terreno del pueblo</b></div>
+      <div class="scene-meta">3 vistas · PNG 2400 × 1800</div>
     </header>
 
     <div class="scene-body">
       <main class="scene-main">
         <div class="scene-head">
           <h1>Terreno del pueblo</h1>
-          <p>La meseta, las terrazas y el escarpe. La escena se monta una vez y se exporta para la ficha de Notion.</p>
+          <p>La meseta, las terrazas y el escarpe. La escena se monta una vez y sus vistas se descargan desde la ficha.</p>
         </div>
 
         <figure class="plate" style="margin: 0">
           <div class="plate-head">
             <span>Plate 02 · terreno</span>
-            <span id="plate-size">2400 × 1800</span>
+            <span>2400 × 1800 · PNG</span>
           </div>
           <canvas id="scene-canvas" tabindex="0" aria-label="Terreno del pueblo en 3D"></canvas>
           <figcaption class="plate-foot">
@@ -37,7 +35,7 @@
 
       <aside class="inspector">
         <h2>Ficha de la escena</h2>
-        <p>Salida preparada para las fichas de Notion. Sin simulación ni estado de partida.</p>
+        <p>La escena se explora en vivo; las tres vistas listas para Notion se descargan aquí.</p>
 
         <div class="group">
           <h3>Cámara</h3>
@@ -52,14 +50,26 @@
         </div>
 
         <div class="group">
-          <h3>Salida</h3>
-          <div class="row"><span>Tamaño</span><span class="field" id="sizes"><button type="button" data-size="4:3" aria-pressed="true">4:3</button><button type="button" data-size="16:9" aria-pressed="false">16:9</button></span></div>
-          <div class="row"><span>Fondo</span><span class="field" id="backgrounds"><button type="button" data-bg="ink" aria-pressed="true">Tinta</button><button type="button" data-bg="paper" aria-pressed="false">Claro</button></span></div>
+          <h3>Fondo</h3>
+          <div class="row"><span>Color</span><span class="field" id="backgrounds"><button type="button" data-bg="ink" aria-pressed="true">Tinta</button><button type="button" data-bg="paper" aria-pressed="false">Claro</button></span></div>
         </div>
 
-        <div class="export">
-          <button class="btn primary" type="button" id="export-2">Exportar PNG</button>
-          <span class="note" id="export-note">Descarga a 2400 × 1800</span>
+        <div class="scene-gallery">
+          <h3>Galería · PNG</h3>
+          <div class="scene-thumbs">
+            <a class="scene-thumb" href="./galeria/terreno-perspectiva.png" download="terreno-perspectiva.png">
+              <img src="./galeria/terreno-perspectiva.jpg" alt="" />
+              <span>Perspectiva</span>
+            </a>
+            <a class="scene-thumb" href="./galeria/terreno-mapa.png" download="terreno-mapa.png">
+              <img src="./galeria/terreno-mapa.jpg" alt="" />
+              <span>Mapa</span>
+            </a>
+            <a class="scene-thumb" href="./galeria/terreno-detalle.png" download="terreno-detalle.png">
+              <img src="./galeria/terreno-detalle.jpg" alt="" />
+              <span>Detalle</span>
+            </a>
+          </div>
         </div>
       </aside>
     </div>

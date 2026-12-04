@@ -12,7 +12,7 @@ const INK = 0x10181c;
 const PAPER = 0xf3efe6;
 
 const canvas = document.getElementById("scene-canvas");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
 const scene = new THREE.Scene();
@@ -46,12 +46,7 @@ const VIEWS = {
 const requestedView = new URLSearchParams(window.location.search).get("vista") ?? "perspectiva";
 const preset = VIEWS[requestedView] ?? VIEWS.perspectiva;
 const view = { ...DEFAULT_VIEW, yaw: preset.yaw, pitch: preset.pitch };
-const sizes = {
-  "4:3": { w: 2400, h: 1800 },
-  "16:9": { w: 2400, h: 1350 },
-};
-let exportSize = sizes["4:3"];
-let background = "ink";
+let background = new URLSearchParams(window.location.search).get("fondo") === "transparente" ? "transparent" : "ink";
 
 const bounds = new THREE.Box3(
   new THREE.Vector3(-PUEBLO_GROUND.size / 2, 0, -PUEBLO_GROUND.size / 2),
@@ -66,15 +61,22 @@ for (const x of [bounds.min.x, bounds.max.x]) {
   }
 }
 
-scene.fog = new THREE.Fog(INK, 320, 640);
+const inkFog = new THREE.Fog(INK, 320, 640);
+scene.fog = inkFog;
 
 function applyBackground() {
-  const color = background === "ink" ? INK : PAPER;
-  renderer.setClearColor(color, 1);
-  scene.background = new THREE.Color(color);
-  scene.fog.color.set(color);
+  if (background === "transparent") {
+    renderer.setClearColor(0x000000, 0);
+    scene.background = null;
+    scene.fog = null;
+  } else {
+    const color = background === "ink" ? INK : PAPER;
+    renderer.setClearColor(color, 1);
+    scene.background = new THREE.Color(color);
+    scene.fog = new THREE.Fog(color, 320, 640);
+  }
   const label = document.getElementById("plate-bg");
-  if (label) label.textContent = background === "ink" ? "Fondo tinta" : "Fondo claro";
+  if (label) label.textContent = background === "ink" ? "Fondo tinta" : background === "paper" ? "Fondo claro" : "Transparente";
 }
 
 function applyLight(preset) {
@@ -233,17 +235,6 @@ document.getElementById("lights")?.addEventListener("click", (event) => {
   render();
 });
 
-document.getElementById("sizes")?.addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-size]");
-  if (!button) return;
-  exportSize = sizes[button.dataset.size];
-  setPressed(document.getElementById("sizes"), button.dataset.size, "size");
-  const plate = document.getElementById("plate-size");
-  const note = document.getElementById("export-note");
-  if (plate) plate.textContent = `${exportSize.w} × ${exportSize.h}`;
-  if (note) note.textContent = `Descarga a ${exportSize.w} × ${exportSize.h}`;
-});
-
 document.getElementById("backgrounds")?.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-bg]");
   if (!button) return;
@@ -253,45 +244,43 @@ document.getElementById("backgrounds")?.addEventListener("click", (event) => {
   render();
 });
 
-function exportPng() {
-  const { w, h } = exportSize;
+window.addEventListener("resize", resize);
+new ResizeObserver(resize).observe(canvas);
+
+window.__labCapture = (w = 2400, h = 1800) => {
   const previous = renderer.getSize(new THREE.Vector2());
   const previousAspect = camera.aspect;
-  const previousDistance = view.distance;
-
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  view.distance = fitDistance(camera.aspect);
-  placeCamera(view.distance);
   renderer.render(scene, camera);
-  const dataUrl = canvas.toDataURL("image/png");
-
+  const url = canvas.toDataURL("image/png");
   renderer.setSize(previous.x, previous.y, false);
   camera.aspect = previousAspect;
   camera.updateProjectionMatrix();
-  view.distance = previousDistance;
-  updateCamera();
   render();
+  return url;
+};
 
-  const link = document.createElement("a");
-  link.href = dataUrl;
-  link.download = "terreno-pueblo.png";
-  link.click();
+window.__labMap = (w = 2400, h = 1800) => {
+  const half = (PUEBLO_GROUND.size / 2) * 1.02;
+  const aspect = w / h;
+  const halfW = half * Math.max(1, aspect);
+  const halfH = half * Math.max(1, 1 / aspect);
+  const mapCamera = new THREE.OrthographicCamera(-halfW, halfW, halfH, -halfH, 0.1, 2000);
+  mapCamera.position.set(0, PUEBLO_GROUND.height + 200, 0);
+  mapCamera.up.set(0, 0, -1);
+  mapCamera.lookAt(0, 0, 0);
+  mapCamera.updateMatrixWorld();
 
-  if (canvas.toBlob && typeof ClipboardItem !== "undefined") {
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      navigator.clipboard?.write([new ClipboardItem({ "image/png": blob })]).catch(() => {});
-    });
-  }
-}
-
-document.getElementById("export")?.addEventListener("click", exportPng);
-document.getElementById("export-2")?.addEventListener("click", exportPng);
-
-window.addEventListener("resize", resize);
-new ResizeObserver(resize).observe(canvas);
+  const previous = renderer.getSize(new THREE.Vector2());
+  renderer.setSize(w, h, false);
+  renderer.render(scene, mapCamera);
+  const url = canvas.toDataURL("image/png");
+  renderer.setSize(previous.x, previous.y, false);
+  render();
+  return url;
+};
 
 applyBackground();
 applyLight("tarde");

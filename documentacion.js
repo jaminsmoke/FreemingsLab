@@ -2,7 +2,7 @@ import { marked } from "marked";
 
 marked.setOptions({ gfm: true, breaks: false });
 
-const DEFAULT_DOC = "documentacion/diseno.md";
+const DEFAULT_DOC = "documentacion/changelogs/indice-diario.md";
 
 const state = {
   path: DEFAULT_DOC,

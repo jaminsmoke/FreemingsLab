@@ -20,8 +20,11 @@ if (captureMode) document.body.classList.add("capture");
 
 document.getElementById("block-crumb").textContent = block.name;
 document.getElementById("block-title").textContent = block.name;
+const faces = topName === wallName
+  ? `${topName} en tapa y paredes`
+  : `${topName} en la tapa y ${wallName} en las paredes`;
 document.getElementById("block-desc").textContent =
-  `Cubo de 1 × 1 × 1 · ${block.hardness} · ${topName} en la tapa y ${wallName} en las paredes.`;
+  `Cubo de 1 × 1 × 1 · ${block.hardness} · ${faces}.`;
 document.getElementById("block-plate").textContent = `Bloque ${String(block.order).padStart(2, "0")} · ${block.key}`;
 
 const inspector = document.getElementById("block-inspector");

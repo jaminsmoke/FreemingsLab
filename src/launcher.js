@@ -195,6 +195,7 @@ let activeCat = "live";
 let selected = ITEMS.find((item) => item.cat === activeCat) ?? null;
 
 function countFor(cat) {
+  if (cat === "live") return ITEMS.length + BLOCK_ITEMS.length;
   return ITEMS.filter((item) => item.cat === cat).length;
 }
 

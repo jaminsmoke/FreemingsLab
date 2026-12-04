@@ -38,7 +38,14 @@ rim.position.set(90, 40, -110);
 scene.add(rim);
 
 const DEFAULT_VIEW = { yaw: -0.85, pitch: 0.55, distance: 150 };
-const view = { ...DEFAULT_VIEW };
+const VIEWS = {
+  perspectiva: { yaw: -0.85, pitch: 0.55, zoom: 1 },
+  planta: { yaw: 0, pitch: 1.4, zoom: 1 },
+  detalle: { yaw: -0.35, pitch: 0.42, zoom: 0.55 },
+};
+const requestedView = new URLSearchParams(window.location.search).get("vista") ?? "perspectiva";
+const preset = VIEWS[requestedView] ?? VIEWS.perspectiva;
+const view = { ...DEFAULT_VIEW, yaw: preset.yaw, pitch: preset.pitch };
 const sizes = {
   "4:3": { w: 2400, h: 1800 },
   "16:9": { w: 2400, h: 1350 },
@@ -211,8 +218,10 @@ function setPressed(container, value, attribute) {
 }
 
 document.getElementById("reset")?.addEventListener("click", () => {
-  Object.assign(view, DEFAULT_VIEW);
+  Object.assign(view, DEFAULT_VIEW, { yaw: preset.yaw, pitch: preset.pitch });
   fitView();
+  view.distance *= preset.zoom;
+  updateCamera();
   render();
 });
 
@@ -289,5 +298,7 @@ applyLight("tarde");
 requestAnimationFrame(() => {
   resize();
   fitView();
+  view.distance *= preset.zoom;
+  updateCamera();
   render();
 });

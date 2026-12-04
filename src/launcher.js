@@ -1,26 +1,17 @@
 /**
  * Launcher del lab: categorías, tarjetas y detalle.
  *
- * La primera versión trae una escena en vivo (terreno) y su captura estática;
- * el resto de escenas se migran en el segundo paso.
+ * Cada escena lleva su propia galería estática en la ficha (perspectivas ya
+ * renderizadas); no hay una sección de galería aparte.
  */
-
-const thumb = "./galeria/terreno.jpg";
-
-const CATEGORIES = [
-  { id: "live", label: "Escenas en vivo", tile: "photo", count: 1 },
-  { id: "gallery", label: "Galería estática", tile: "photo", count: 1 },
-  { id: "editor", label: "Editor", tile: "editor", count: 0 },
-  { id: "guides", label: "Guías", tile: "guide", count: 0 },
-];
 
 const ITEMS = [
   {
-    id: "terreno-vivo",
+    id: "terreno",
     cat: "live",
     title: "Terreno del pueblo",
     desc: "Meseta, terrazas y escarpe. Se monta una vez y se exporta para la ficha de Notion.",
-    thumb,
+    thumb: "./galeria/terreno-perspectiva.jpg",
     href: "./escena.html?escena=terreno",
     type: "live",
     meta: ["02", "PNG · 3D"],
@@ -30,23 +21,18 @@ const ITEMS = [
       ["Motor", "activo"],
       ["Ficha", "Notion · Estructura"],
     ],
-  },
-  {
-    id: "terreno-galeria",
-    cat: "gallery",
-    title: "Terreno del pueblo · captura",
-    desc: "PNG ya generado para la documentación. Se abre al instante, sin cargar el motor.",
-    thumb,
-    href: "./galeria/terreno.html",
-    type: "static",
-    meta: ["02", "JPG"],
-    rows: [
-      ["Formato", "PNG"],
-      ["Tamaño", "1600 × 1200 JPG"],
-      ["Motor", "ninguno"],
-      ["Ficha", "Notion · Estructura"],
+    gallery: [
+      { label: "Perspectiva", src: "./galeria/terreno-perspectiva.jpg" },
+      { label: "Planta", src: "./galeria/terreno-planta.jpg" },
+      { label: "Detalle", src: "./galeria/terreno-detalle.jpg" },
     ],
   },
+];
+
+const CATEGORIES = [
+  { id: "live", label: "Escenas en vivo", tile: "photo" },
+  { id: "editor", label: "Editor", tile: "editor" },
+  { id: "guides", label: "Guías", tile: "guide" },
 ];
 
 const NOTES = {
@@ -61,9 +47,17 @@ const gridTitle = document.getElementById("grid-title");
 const gridCount = document.getElementById("grid-count");
 const selection = document.getElementById("selection");
 const open = document.getElementById("open");
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxLabel = document.getElementById("lightbox-label");
+const lightboxLink = document.getElementById("lightbox-link");
 
 let activeCat = "live";
 let selected = ITEMS.find((item) => item.cat === activeCat) ?? null;
+
+function countFor(cat) {
+  return ITEMS.filter((item) => item.cat === cat).length;
+}
 
 function renderCats() {
   cats.innerHTML = "";
@@ -72,13 +66,12 @@ function renderCats() {
     button.type = "button";
     button.className = `cat ${cat.tile}`.trim();
     button.setAttribute("aria-current", String(cat.id === activeCat));
-    button.innerHTML = `<span class="tile"></span><em>${String(cat.count).padStart(2, "0")}</em><strong>${cat.label}</strong>`;
+    button.innerHTML = `<span class="tile"></span><em>${String(countFor(cat.id)).padStart(2, "0")}</em><strong>${cat.label}</strong>`;
     const tile = button.querySelector(".tile");
-    if (cat.tile === "photo" && tile) tile.style.backgroundImage = `url(${thumb})`;
+    if (cat.tile === "photo" && tile) tile.style.backgroundImage = `url(${ITEMS[0].thumb})`;
     button.addEventListener("click", () => {
       activeCat = cat.id;
-      const first = ITEMS.find((item) => item.cat === activeCat);
-      selected = first ?? null;
+      selected = ITEMS.find((item) => item.cat === activeCat) ?? null;
       render();
     });
     cats.append(button);
@@ -122,8 +115,22 @@ function renderGrid() {
 
   const more = document.createElement("div");
   more.className = "card new";
-  more.textContent = activeCat === "gallery" ? "Más capturas\nen el paso 2" : "6 escenas más\nen el paso 2";
+  more.textContent = "6 escenas más\nen el paso 2";
   grid.append(more);
+}
+
+function openLightbox(entry) {
+  if (!lightbox) return;
+  lightboxImage.src = entry.src;
+  lightboxImage.alt = entry.label;
+  lightboxLabel.textContent = entry.label;
+  lightboxLink.href = entry.src;
+  lightboxLink.download = entry.src.split("/").pop();
+  lightbox.hidden = false;
+}
+
+function closeLightbox() {
+  if (lightbox) lightbox.hidden = true;
 }
 
 function renderDetail() {
@@ -134,12 +141,11 @@ function renderDetail() {
     `;
     selection.innerHTML = "Sin selección";
     open.setAttribute("href", "#");
-    open.classList.add("is-disabled");
     open.setAttribute("aria-disabled", "true");
     return;
   }
 
-  const action = selected.type === "live" ? "Abrir escena" : "Ver imagen";
+  const action = "Abrir escena";
   detail.innerHTML = `
     <img src="${selected.thumb}" alt="" />
     <h2>${selected.title}</h2>
@@ -147,14 +153,32 @@ function renderDetail() {
     <div class="lab-rows">
       ${selected.rows.map(([label, value]) => `<div class="lab-row"><span>${label}</span><b>${value}</b></div>`).join("")}
     </div>
+    <div class="lab-gallery">
+      <h3>Galería</h3>
+      <div class="thumbs">
+        ${(selected.gallery ?? [])
+          .map(
+            (entry, index) =>
+              `<button class="thumb" type="button" data-index="${index}"><img src="${entry.src}" alt="" /><span>${entry.label}</span></button>`,
+          )
+          .join("")}
+      </div>
+    </div>
     <div class="lab-actions">
       <a class="btn primary" href="${selected.href}">${action}</a>
     </div>
   `;
-  selection.innerHTML = `Seleccionada <b>${selected.title}</b> · ${selected.type === "live" ? "escena en vivo" : "galería estática"}`;
+
+  for (const button of detail.querySelectorAll(".thumb")) {
+    button.addEventListener("click", () => {
+      const entry = selected.gallery[Number(button.dataset.index)];
+      if (entry) openLightbox(entry);
+    });
+  }
+
+  selection.innerHTML = `Seleccionada <b>${selected.title}</b> · escena en vivo`;
   open.setAttribute("href", selected.href);
-  open.textContent = action === "Abrir escena" ? "Abrir" : "Ver";
-  open.classList.remove("is-disabled");
+  open.textContent = "Abrir";
   open.removeAttribute("aria-disabled");
 }
 
@@ -163,5 +187,13 @@ function render() {
   renderGrid();
   renderDetail();
 }
+
+lightbox?.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
+});
 
 render();

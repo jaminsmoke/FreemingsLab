@@ -13,7 +13,6 @@ export default defineConfig({
       input: {
         launcher: "index.html",
         escena: "escena.html",
-        galeria: "galeria/terreno.html",
         portada: "portada.html",
         documentacion: "documentacion.html",
         legacy: "legacy.html",

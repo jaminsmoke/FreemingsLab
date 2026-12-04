@@ -192,13 +192,72 @@ button { font: inherit; }
 .export { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 .export .note { color: var(--muted); font: 500 10px/1.4 var(--mono); text-align: center; }
 
-/* ---------- Galería ---------- */
-.gallery { max-width: 1100px; margin: 0 auto; padding: 28px 26px 60px; }
-.gallery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
-.gallery-head h1 { margin: 0; font: 700 40px/1 var(--sans); letter-spacing: -0.035em; }
-.gallery-head p { margin: 8px 0 0; color: var(--muted); font: 400 14px/1.5 var(--sans); }
-.gallery-img { width: 100%; border: 1px solid var(--ink); display: block; background: #11181c; }
-.gallery-meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font: 500 10px/1.5 var(--mono); color: var(--muted); }
+/* ---------- Galería de la ficha ---------- */
+.lab-gallery { margin-top: 10px; }
+.lab-gallery h3 {
+  margin: 0 0 8px;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.thumb {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 4px;
+  cursor: pointer;
+  min-width: 0;
+}
+.thumb img { width: 100%; height: 54px; object-fit: cover; display: block; background: #11181c; }
+.thumb span {
+  display: block;
+  margin-top: 4px;
+  font: 600 8px/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.thumb:hover { border-color: var(--blue); }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(13, 20, 24, 0.88);
+  display: grid;
+  place-items: center;
+  padding: 44px;
+}
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; width: min(1100px, 100%); background: var(--panel); padding: 12px; border: 1px solid var(--ink); }
+.lightbox img { width: 100%; display: block; background: #11181c; }
+.lightbox figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.lightbox figcaption a { color: var(--orange); text-decoration: none; }
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  border: 1px solid rgba(255, 253, 248, 0.5);
+  background: transparent;
+  color: var(--panel);
+  padding: 8px 12px;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {

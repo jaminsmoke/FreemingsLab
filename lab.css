@@ -106,6 +106,7 @@ button { font: inherit; }
 .lab-grid { display: flex; flex-direction: column; min-width: 0; }
 
 .card {
+  position: relative;
   border: 1px solid var(--line);
   background: var(--panel);
   padding: 8px;
@@ -119,6 +120,19 @@ button { font: inherit; }
 .card img { width: 100%; height: 96px; object-fit: cover; display: block; background: #11181c; }
 .card .name { font: 600 12px/1.2 var(--sans); }
 .card .meta { display: flex; justify-content: space-between; font: 500 9px/1 var(--mono); color: var(--muted); }
+.card-family {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.94);
+  padding: 4px 6px;
+  font: 600 8px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
 .card[aria-current="true"] { border-color: var(--orange); box-shadow: inset 0 0 0 2px var(--orange); }
 .card.new { align-items: center; justify-content: center; border-style: dashed; color: var(--muted); min-height: 150px; font: 600 10px/1.4 var(--mono); text-align: center; }
 .card:disabled { opacity: 0.55; cursor: not-allowed; }

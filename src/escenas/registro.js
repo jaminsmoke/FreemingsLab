@@ -9,6 +9,7 @@
 export const SCENES = {
   rejilla: {
     id: "rejilla",
+    family: "mapa",
     title: "Rejilla y bloques",
     desc: "La celda de 1 × 1 × 1, el plano del pueblo y cómo se sostiene lo construido: una pieza, un apoyo y una cara expuesta.",
     plate: "Plate 01 · rejilla",
@@ -28,6 +29,7 @@ export const SCENES = {
   },
   terreno: {
     id: "terreno",
+    family: "mapa",
     title: "Terreno del pueblo",
     desc: "La meseta, las terrazas y el escarpe. La escena se monta una vez y sus vistas se descargan desde la ficha.",
     plate: "Plate 02 · terreno",
@@ -47,6 +49,7 @@ export const SCENES = {
   },
   plaza: {
     id: "plaza",
+    family: "mapa",
     title: "Plaza principal",
     desc: "La plataforma modular con la hoguera en el centro, en su variante completa: diez niveles que crecen de fuera hacia dentro.",
     plate: "Plate 03 · plaza",
@@ -66,6 +69,7 @@ export const SCENES = {
   },
   colono: {
     id: "colono",
+    family: "personaje",
     title: "El colono",
     desc: "Las cinco clases de Freeming en la vista real de juego, con su herramienta KayKit y la silueta A de base.",
     plate: "Plate 04 · colono",
@@ -85,6 +89,7 @@ export const SCENES = {
   },
   pico: {
     id: "pico",
+    family: "asset",
     title: "Minero · Pico",
     desc: "El GLTF original de KayKit a escala 1:1, junto a la referencia de un colono de 1,40 unidades.",
     plate: "Plate 05 · pico",
@@ -104,6 +109,7 @@ export const SCENES = {
   },
   hud: {
     id: "hud",
+    family: "interfaz",
     title: "Piezas del HUD",
     desc: "Lo que se lee encima del pueblo: recursos, cabecera, línea de nivel y pista de cámara, a tamaño real.",
     plate: "Plate 06 · HUD",
@@ -123,6 +129,7 @@ export const SCENES = {
   },
   menus: {
     id: "menus",
+    family: "interfaz",
     title: "Menús",
     desc: "La primera pantalla, la pausa y los ajustes: las tres capas que envuelven la partida y su foco de teclado.",
     plate: "Plate 07 · menús",

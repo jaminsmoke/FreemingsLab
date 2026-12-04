@@ -5,10 +5,13 @@
  * su propia galería estática en la ficha.
  */
 
+import { FAMILIAS, FAMILIA_ORDER } from "./datos/familias.js";
+
 const ITEMS = [
   {
     id: "rejilla",
     cat: "live",
+    family: "mapa",
     title: "Rejilla y bloques",
     desc: "La celda de 1 × 1 × 1, el plano del pueblo y el apoyo de lo construido.",
     thumb: "./galeria/rejilla-perspectiva.jpg",
@@ -24,6 +27,7 @@ const ITEMS = [
   {
     id: "terreno",
     cat: "live",
+    family: "mapa",
     title: "Terreno del pueblo",
     desc: "Meseta, terrazas y escarpe. Se monta una vez y se exporta para la ficha de Notion.",
     thumb: "./galeria/terreno-perspectiva.jpg",
@@ -39,6 +43,7 @@ const ITEMS = [
   {
     id: "plaza",
     cat: "live",
+    family: "mapa",
     title: "Plaza principal",
     desc: "La plataforma modular en su nivel completo, con la hoguera y la columnata.",
     thumb: "./galeria/plaza-perspectiva.jpg",
@@ -54,6 +59,7 @@ const ITEMS = [
   {
     id: "colono",
     cat: "live",
+    family: "personaje",
     title: "El colono",
     desc: "Las cinco clases en fila, con sus herramientas KayKit y la silueta A de base.",
     thumb: "./galeria/colono-perspectiva.jpg",
@@ -69,6 +75,7 @@ const ITEMS = [
   {
     id: "pico",
     cat: "live",
+    family: "asset",
     title: "Minero · Pico",
     desc: "El GLTF original de KayKit a escala 1:1 frente a la referencia del colono.",
     thumb: "./galeria/pico-perspectiva.jpg",
@@ -84,6 +91,7 @@ const ITEMS = [
   {
     id: "hud",
     cat: "live",
+    family: "interfaz",
     title: "Piezas del HUD",
     desc: "Recursos, cabecera y ficha a tamaño real, sobre el fondo del pueblo.",
     thumb: "./galeria/hud-conjunto.jpg",
@@ -99,6 +107,7 @@ const ITEMS = [
   {
     id: "menus",
     cat: "live",
+    family: "interfaz",
     title: "Menús",
     desc: "Menú principal, pausa y ajustes: las capas que envuelven la partida.",
     thumb: "./galeria/menus-principal.jpg",
@@ -121,7 +130,12 @@ const CATEGORIES = [
 
 const SECTIONS = {
   live: [
-    { id: "escenas", title: "Escenas", open: true, items: ITEMS.filter((item) => item.cat === "live") },
+    ...FAMILIA_ORDER.map((family) => ({
+      id: family,
+      title: FAMILIAS[family].plural,
+      open: true,
+      items: ITEMS.filter((item) => item.cat === "live" && item.family === family),
+    })),
     {
       id: "bloques",
       title: "Bloques",
@@ -194,6 +208,7 @@ function card(item) {
   button.setAttribute("aria-current", String(selected?.id === item.id));
   button.innerHTML = `
     <img src="${item.thumb}" alt="" />
+    <span class="card-family">${FAMILIAS[item.family].label}</span>
     <div class="name">${item.title}</div>
     <div class="meta"><span>${item.meta[0]}</span><span>${item.meta[1]}</span></div>
   `;
@@ -262,14 +277,14 @@ function renderDetail() {
     <h2>${selected.title}</h2>
     <p>${selected.desc}</p>
     <div class="lab-rows">
-      ${selected.rows.map(([label, value]) => `<div class="lab-row"><span>${label}</span><b>${value}</b></div>`).join("")}
+      ${[["Familia", FAMILIAS[selected.family].label], ...selected.rows].map(([label, value]) => `<div class="lab-row"><span>${label}</span><b>${value}</b></div>`).join("")}
     </div>
     <div class="lab-actions">
       <a class="btn primary" href="${selected.href}">${action}</a>
     </div>
   `;
 
-  selection.innerHTML = `Seleccionada <b>${selected.title}</b> · galería en vivo`;
+  selection.innerHTML = `Seleccionada <b>${selected.title}</b> · ${FAMILIAS[selected.family].label}`;
   open.setAttribute("href", selected.href);
   open.textContent = "Abrir";
   open.removeAttribute("aria-disabled");

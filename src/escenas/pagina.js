@@ -5,6 +5,7 @@
  * módulo monta la escena y aquí se cablean cámara, luz, fondo y galería.
  */
 import "../arranque-assets.js";
+import { FAMILIAS } from "../datos/familias.js";
 import { SCENES } from "./registro.js";
 
 const params = new URLSearchParams(window.location.search);
@@ -54,7 +55,7 @@ inspector.innerHTML = `
 
   <div class="group">
     <h3>Ficha</h3>
-    ${spec.rows.map(([label, value]) => `<div class="row"><span>${label}</span><b>${value}</b></div>`).join("")}
+    ${[["Familia", FAMILIAS[spec.family].label], ...spec.rows].map(([label, value]) => `<div class="row"><span>${label}</span><b>${value}</b></div>`).join("")}
   </div>
 
   <div class="scene-gallery">

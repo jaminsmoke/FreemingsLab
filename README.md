@@ -1,11 +1,12 @@
 # FreemingsLab
 
-El taller de **Freemings**: galería 3D, fichas de bloques y del pueblo, y documentación viva.
-Es la herramienta de desarrollo; no forma parte del juego.
+El **lab de Freemings**: un editor y un hub de **escenas 3D reutilizables**. No es una copia
+del juego ni un nivel jugable: consume `@freemings/engine` y monta sus propias escenas para
+galerías, fichas, capturas y pruebas.
 
-- Portada: `portada.html`
-- Taller: `index.html`
-- Documentación: `documentacion.html`
+- Editor de escenas: cámara, luz, materiales, props y composición.
+- Hub: cada escena se monta una vez y se reutiliza.
+- También sirve la portada (`portada.html`) y el aviso de documentación (`documentacion.html`).
 
 ## Desarrollo
 

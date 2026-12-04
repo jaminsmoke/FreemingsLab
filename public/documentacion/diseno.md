@@ -75,7 +75,7 @@ existe como capa desde el paso 3.
 > Plaza principal Nv. 1; el resto de la escena es prototipo y no se presenta como
 > mecánica cerrada. El menú no tiene una opción separada: **Jugar** entra en el pueblo. El
 > fondo del menú es la escena del juego, no la escena del taller. Alcance:
-> [pueblo.md](pueblo.md).
+> `pueblo.md`.
 
 ## 4. Menú principal
 
@@ -443,7 +443,7 @@ interface LevelDef {
 ## 16. Dónde vive el plan
 
 El plan ya no se mantiene en roadmaps separados. El alcance vigente del pueblo vive en
-la ficha de la plaza, `recursos.md` y [`pueblo.md`](pueblo.md); este documento
+la ficha de la plaza, `recursos.md` y `pueblo.md`; este documento
 conserva las decisiones de identidad, flujo y cáscara, y cada elemento anota su siguiente paso
 en su página cuando se aborda.
 

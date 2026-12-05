@@ -1,65 +1,56 @@
 /**
- * Cotas del pueblo para el taller.
+ * Cotas y vista del pueblo para el taller.
  *
- * Copia propia: el taller no importa contenido del juego. El algoritmo y el
- * volumen de bloques vienen de `@freemings/engine`.
+ * La configuración y el terreno vienen de `@freemings/data`; el tinte de musgo
+ * y hierba seca es propio del taller, igual que en el juego.
  */
+import * as THREE from "three";
+import { createWorld, noise2, smoothstep } from "@freemings/engine";
 import {
-  createPuebloGround,
-  createPuebloHeight,
-  createPuebloWorld as createPuebloWorldFromEngine,
-} from "@freemings/engine";
+  PUEBLO_GROUND,
+  PUEBLO_PLAZA_Y,
+  PUEBLO_SIZE,
+  PUEBLO_TERRAIN,
+  PUEBLO_WORLD_COLORS,
+  TERRAIN_BLOCKS,
+  TERRAIN_PALETTE,
+  createPuebloTerrain,
+} from "@freemings/data";
 
-export const PUEBLO_SIZE = 170;
-export const PUEBLO_PLAZA_Y = 8;
+export {
+  PUEBLO_GROUND,
+  PUEBLO_PLAZA_Y,
+  PUEBLO_SIZE,
+  PUEBLO_TERRAIN,
+  createPuebloTerrain,
+};
+
 export const PUEBLO_PLAZA_RADIUS = 6;
-export const PUEBLO_MESA_HALF = 28;
-export const PUEBLO_ESCARPE_TOP = PUEBLO_PLAZA_Y + 18;
-export const PUEBLO_ESCARPE_BOTTOM = PUEBLO_PLAZA_Y + 4;
-export const PUEBLO_ESCARPE_STEP = 2;
+export const PUEBLO_MESA_HALF = PUEBLO_TERRAIN.mesaHalf;
+export const PUEBLO_ESCARPE_TOP = PUEBLO_TERRAIN.escarpeTop;
+export const PUEBLO_ESCARPE_BOTTOM = PUEBLO_TERRAIN.escarpeBottom;
+export const PUEBLO_ESCARPE_STEP = PUEBLO_TERRAIN.escarpeStep;
 
-const ESCARPE_START = 38;
+export const PUEBLO_TERRACE_LEVELS = PUEBLO_TERRAIN.terraces.map(
+  (terrace) => PUEBLO_TERRAIN.plazaY + terrace.rise,
+);
 
-const TERRACES = [
-  { half: 31, rise: 1 },
-  { half: 34, rise: 2 },
-  { half: ESCARPE_START, rise: 4 },
-];
-
-export const PUEBLO_TERRACE_LEVELS = TERRACES.map((terrace) => PUEBLO_PLAZA_Y + terrace.rise);
-
-export const PUEBLO_GROUND = {
-  size: PUEBLO_SIZE,
-  height: 32,
-};
-
-const PUEBLO_TERRAIN = {
-  size: PUEBLO_SIZE,
-  plazaY: PUEBLO_PLAZA_Y,
-  mesaHalf: PUEBLO_MESA_HALF,
-  escarpeTop: PUEBLO_ESCARPE_TOP,
-  escarpeBottom: PUEBLO_ESCARPE_BOTTOM,
-  escarpeStep: PUEBLO_ESCARPE_STEP,
-  escarpeStart: ESCARPE_START,
-  terraces: TERRACES,
-  groundHeight: PUEBLO_GROUND.height,
-};
-
-const PUEBLO_WORLD_COLORS = {
-  moss: 0x6b8653,
-  dry: 0x7f8757,
-};
-
-const puebloHeightAt = createPuebloHeight(PUEBLO_TERRAIN);
-
-export function createPuebloTerrain() {
-  return createPuebloGround({
-    size: PUEBLO_GROUND.size,
-    height: PUEBLO_GROUND.height,
-    heightAt: puebloHeightAt,
-  });
-}
+const MOSS = new THREE.Color(PUEBLO_WORLD_COLORS.moss);
+const DRY = new THREE.Color(PUEBLO_WORLD_COLORS.dry);
 
 export function createPuebloWorld(terrain) {
-  return createPuebloWorldFromEngine(terrain, PUEBLO_WORLD_COLORS);
+  return createWorld(terrain, {
+    blocks: TERRAIN_BLOCKS,
+    tint: (x, y, z, color) => {
+      if (
+        terrain.blockAt(x, y, z) === TERRAIN_PALETTE.rock ||
+        terrain.surfaceAt(x, z) !== y + 1
+      ) {
+        return;
+      }
+      const patch = noise2(x * 0.09 + 7, z * 0.09 - 3);
+      color.lerp(MOSS, patch * 0.5);
+      color.lerp(DRY, smoothstep(0.55, 0.85, patch) * 0.35);
+    },
+  });
 }

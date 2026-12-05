@@ -4,6 +4,7 @@
  */
 import * as THREE from "three";
 import { createFreemingsView } from "@freemings/engine";
+import { FREEMINGS_LOOKS } from "@freemings/data";
 import { loadPlazaProp } from "../nivel/plaza/index.ts";
 import { state } from "../estado.js";
 import { COLONO_KINDS } from "../datos/colonos.js";
@@ -35,7 +36,11 @@ let animStool = null;
 /** La vista de animaciones monta las cinco clases, pero solo una está activa. */
 function ensureAnimView() {
   if (!animView) {
-    animView = createFreemingsView(animAgents.length, COLONO_KINDS.map((kind) => kind.id));
+    animView = createFreemingsView(
+      animAgents.length,
+      FREEMINGS_LOOKS,
+      COLONO_KINDS.map((kind) => kind.id),
+    );
     animScene.add(animView.group);
   }
   return animView;

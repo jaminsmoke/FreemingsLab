@@ -4,6 +4,7 @@
  */
 import * as THREE from "three";
 import { createFreemingsView } from "@freemings/engine";
+import { FREEMINGS_LOOKS } from "@freemings/data";
 import { el, state } from "../estado.js";
 import { refreshActive } from "../interfaz/fichas.js";
 import { BONE, INK, makeAgent } from "./comun.js";
@@ -20,7 +21,7 @@ let silView = null;
 /** La silueta necesita un agente; se monta al abrir su sección. */
 function ensureSilView() {
   if (!silView) {
-    silView = createFreemingsView(1);
+    silView = createFreemingsView(1, FREEMINGS_LOOKS);
     silScene.add(silView.group);
   }
   return silView;

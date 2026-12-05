@@ -2,7 +2,7 @@
  * Catálogo de materiales del taller y acabados que la plaza sustituye por
  * bloques del juego.
  */
-import { BLOCK_MATERIALS } from "@freemings/engine";
+import { BLOCK_MATERIALS } from "@freemings/data";
 
 /** Una textura por material; cada bloque usa una o dos como caras. */
 export const MATERIALS = [

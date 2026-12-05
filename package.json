@@ -9,8 +9,8 @@
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
-    "@freemings/data": "0.1.0",
-    "@freemings/engine": "0.4.0",
+    "@freemings/data": "0.2.0",
+    "@freemings/engine": "0.5.0",
     "marked": "^18.4.0",
     "three": "^0.187.0"
   },

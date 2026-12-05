@@ -14,6 +14,7 @@ import {
   PUEBLO_WORLD_COLORS,
   TERRAIN_BLOCKS,
   TERRAIN_PALETTE,
+  WORLD_PEDESTAL,
   createPuebloTerrain,
 } from "@freemings/data";
 
@@ -41,6 +42,7 @@ const DRY = new THREE.Color(PUEBLO_WORLD_COLORS.dry);
 export function createPuebloWorld(terrain) {
   return createWorld(terrain, {
     blocks: TERRAIN_BLOCKS,
+    pedestal: WORLD_PEDESTAL,
     tint: (x, y, z, color) => {
       if (
         terrain.blockAt(x, y, z) === TERRAIN_PALETTE.rock ||

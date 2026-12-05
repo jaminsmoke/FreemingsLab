@@ -4,6 +4,7 @@
  */
 import * as THREE from "three";
 import { createFreemingsView } from "@freemings/engine";
+import { FREEMINGS_LOOKS } from "@freemings/data";
 import { fmt, state } from "../estado.js";
 import { refreshActive } from "../interfaz/fichas.js";
 import {
@@ -33,7 +34,7 @@ let benchView = null;
 /** Los 100 agentes se instancian al abrir la sección, no al importar el módulo. */
 function ensureBenchView() {
   if (!benchView) {
-    benchView = createFreemingsView(benchAgents.length);
+    benchView = createFreemingsView(benchAgents.length, FREEMINGS_LOOKS);
     benchScene.add(benchView.group);
   }
   return benchView;

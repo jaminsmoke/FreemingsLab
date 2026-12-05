@@ -13,7 +13,8 @@
  */
 
 import * as THREE from "three";
-import { BLOCK_MATERIALS, assetUrl, type BlockMaterial } from '@freemings/engine';
+import { assetUrl } from '@freemings/engine';
+import { BLOCK_MATERIALS, type BlockMaterial } from '@freemings/data';
 
 /** Media vuelta de textura por unidad de juego: la piedra y el tablón se leen
  *  a escala de plaza. A una vuelta por unidad, la sillería del muro queda en

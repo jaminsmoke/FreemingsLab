@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
 import { assetUrl, createFreemingsView } from "@freemings/engine";
+import { FREEMINGS_LOOKS } from "@freemings/data";
 import { el, state } from "../estado.js";
 import { COLONO_KINDS } from "../datos/colonos.js";
 import { TOOL_URLS } from "../datos/herramientas.js";
@@ -39,7 +40,7 @@ let colonoView = null;
 /** Los agentes del colono, con sus herramientas, se montan al abrir su sección. */
 function ensureColonoView() {
   if (!colonoView) {
-    colonoView = createFreemingsView(colonoAgents.length, [
+    colonoView = createFreemingsView(colonoAgents.length, FREEMINGS_LOOKS, [
       "base",
       "miner",
       "lumberjack",

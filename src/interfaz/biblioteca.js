@@ -7,7 +7,8 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { fmt, reduceMotion } from "../estado.js";
 import { MATERIALS } from "../datos/bloques.js";
-import { BLOCK_MATERIALS, assetUrl } from "@freemings/engine";
+import { assetUrl } from "@freemings/engine";
+import { BLOCK_MATERIALS } from "@freemings/data";
 
 let matRenderer = null;
 let matScene = null;

@@ -1,4 +1,4 @@
-import { BLOCK_MATERIALS } from '@freemings/engine';
+import { BLOCK_MATERIALS } from '@freemings/data';
 import {
   PLAZA_LEVELS,
   plazaDaisSpots,

@@ -4,6 +4,7 @@
  */
 import * as THREE from "three";
 import { createFreemingsView } from "@freemings/engine";
+import { FREEMINGS_LOOKS } from "@freemings/data";
 import {
   applyBackground,
   capture,
@@ -54,7 +55,7 @@ export async function createScene({ canvas, api, view: initialView = "perspectiv
     kind,
   }));
 
-  const freemings = createFreemingsView(agents.length, KINDS);
+  const freemings = createFreemingsView(agents.length, FREEMINGS_LOOKS, KINDS);
   scene.add(freemings.group);
   await freemings.ready;
   freemings.sync(agents, 0, -1, -1, 1200, 0.7);
